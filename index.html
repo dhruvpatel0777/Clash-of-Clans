@@ -302,28 +302,6 @@ body.dragging{cursor:grabbing}
 .rb:active{transform:translateY(3px);box-shadow:0 1px 0 #11182a}
 .rb svg{width:26px;height:26px;fill:#fff}
 .rb.off svg{opacity:.4}
-.rb.visit{
-  width:auto;padding:0 16px;gap:8px;display:flex;align-items:center;
-  background:linear-gradient(180deg,#9be83c,#4a9a1a);
-  box-shadow:0 6px 0 #2d6a0a,inset 0 1px 0 #d4ff9c,0 8px 14px rgba(0,0,0,.4);
-  font-size:15px;letter-spacing:.02em;white-space:nowrap;
-}
-.rb.visit.home{
-  background:linear-gradient(180deg,#ffe266,var(--g2));color:var(--ink);
-  box-shadow:0 6px 0 #9a6a00,inset 0 1px 0 #fff6b3,0 8px 14px rgba(0,0,0,.4);
-}
-#cloudTransition{
-  position:fixed;inset:0;z-index:90;background:#fff;overflow:hidden;
-  opacity:0;pointer-events:none;transition:opacity .45s ease;
-}
-#cloudTransition.on{opacity:1;pointer-events:auto}
-#cloudTransVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#cloudTransLbl{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
-  font:400 clamp(24px,4vw,42px) CB;color:#fff;text-align:center;
-  -webkit-text-stroke:6px var(--ink);paint-order:stroke fill;
-  text-shadow:0 4px 0 var(--ink);white-space:nowrap;
-}
 
 /* ============== BUTTONS ============== */
 .btn{
@@ -703,12 +681,11 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
     <button class="zb rst" id="zRst" aria-label="Reset view" title="Center Village (0)">&#8982;</button>
   </div>
   <div id="dock">
-    <button class="rb visit" id="visitBtn" aria-label="Visit Clanmate">🤝 <span id="visitLbl">CLANMATE</span></button>
     <button class="rb" id="scnBtn" aria-label="Change scenery" title="Change Scenery"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></button>
     <button class="rb" id="snd" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
-    <a class="rb" id="cvLink" href="Dhruv_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV">CV</a>
-    <a class="rb" id="ghLink" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.8-.26.8-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
-    <a class="rb" id="liLink" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+    <a class="rb" href="Dhruv_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV">CV</a>
+    <a class="rb" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.8-.26.8-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+    <a class="rb" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
   </div>
   <div id="foot">Fan-made portfolio. Clash of Clans art &amp; characters &copy; Supercell. Not affiliated.</div>
 </div>
@@ -720,15 +697,6 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
     <div class="hd"><h2 class="st" id="mt"></h2></div>
     <div class="bd" id="bd"></div>
   </div>
-</div>
-
-<!-- White Cloud Village-Switch Transition -->
-<div id="cloudTransition" aria-hidden="true">
-  <video id="cloudTransVid" src="assets/clouds.mp4" muted loop playsinline preload="auto"></video>
-  <div class="cloud-mask center"></div>
-  <div class="cloud-mask home"></div>
-  <div class="cloud-mask chat"></div>
-  <div id="cloudTransLbl">Visiting Clanmate...</div>
 </div>
 
 <!-- Gate / White Cloud Loading Screen -->
@@ -1440,213 +1408,69 @@ document.addEventListener('visibilitychange',()=>{
   else{th.play().catch(()=>{})}
 });
 
-/* ============ VILLAGES DATA (DHRUV + FRIEND) ============ */
+/* ============ CONTENT ============ */
 const E=(s,a)=>'<div class="tg">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';
 
-const VILLAGES={
-  dhruv:{
-    id:'dhruv',
-    name:'DHRUV PATEL',
-    short:'D..P',
-    tag:'#LVC8U8R09 • TH 18',
-    xp:'21',
-    league:'TITAN II • 4,400',
-    subtitle:'AI Builder • Automation • Python',
-    scenery:'clash10',
-    email:'dppatel3125@gmail.com',
-    cv:'Dhruv_CV.pdf',
-    github:'https://github.com/dhruvpatel0777',
-    linkedin:'https://www.linkedin.com/in/dhruv-patel-69a858336/',
-    aboutHtml:'<p>B.Tech Information Technology student with hands-on experience in AI and automation. I like understanding business requirements, explaining technical solutions clearly, and building products that solve real customer problems.</p>'+
-      '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.25 / 10</span><span>🚀 3 projects shipped</span><span>🌐 English • Hindi • Gujarati</span></div>'+
-      '<p style="margin-top:14px"><a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 DOWNLOAD CV</a></p>',
-    eduHtml:'<div class="card"><h3>🎓 B.Tech in Information Technology</h3>'+
-      '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana. Expected June 2027. CGPA 7.25/10.</p>'+
-      E(0,['Python','DSA','DBMS','Operating Systems','OOP','Software Engineering','Computer Networks','AI','Machine Learning'])+
-      '</div>',
-    cert:[
-      ['⭐','Saylor University','CS205: Building with Artificial Intelligence','https://learn.saylor.org/admin/tool/certificate/index.php?code=1537686199DP'],
-      ['⭐','Saylor University','ENGL210: Technical Writing','https://learn.saylor.org/admin/tool/certificate/index.php?code=6475734469DP'],
-      ['⭐','Cisco Networking Academy','Python Essentials 2','https://www.credly.com/earner/earned/badge/31d09427-4cf4-47cf-b003-9a4423fa06ec'],
-      ['⭐','GDG-OC UVPCE','Google Cloud Study Jams 2025','https://verification.givemycertificate.com/v/50fa77fb-331f-461e-8b92-b81154c06831'],
-      ['🏅','IBM Skills Build','Generative AI: From Prompt to Production',''],
-      ['🏅','Skill India','Junior Software Engineer','']
-    ],
-    projects:[
-      {n:'CampusMate AI',d:'June 2025',s:'Academic project',img:'lab',c:'#2a62c9',
-       t:['Python','LlamaIndex','Vector Search','LLM APIs','RAG'],
-       b:['Campus assistant that turns scattered PDFs, portals and notices into one question-answering system.',
-          'RAG workflow designed around real student pain points, giving accurate, context-aware answers to academic and admin queries.',
-          'Scalable design: new departments and data sources plug in with minimal changes.']},
-      {n:'Blog to LinkedIn Pipeline',d:'May 2026',s:'Automated content pipeline',img:'hut',c:'#4a9a1a',
-       t:['n8n','REST APIs','Webhooks','Gemini API'],
-       b:['n8n workflow that turns article URLs or topics into blogs written in my own style.',
-          'Email approval step before anything is published to Blogger.',
-          'Generates a matching LinkedIn post from the live blog URL, fully automated end to end.']},
-      {n:'BurnerTools',d:'July 2026',s:'Developer utility platform',img:'castle',c:'#c4331d',
-       t:['Next.js','Tailwind CSS','Vercel','Prompt Engineering'],
-       link:'https://burnertools.com',
-       b:['Live platform (burnertools.com) with real-time developer formatters and secure local AES encryption.',
-          'Built fast by directing AI agents with prompt engineering to produce responsive Next.js components.',
-          'Deployed on Vercel with custom DNS, live analytics and technical SEO (sitemaps, metadata).']}
-    ],
-    skills:[
-      ['PY','Languages',['Python','JavaScript','SQL','Java'],90],
-      ['AI','AI &amp; LLM',['Gemini &amp; ChatGPT APIs','RAG Pipelines','Prompt Engineering','Vector Embeddings'],85],
-      ['⚡','Automation',['n8n','REST API','Webhooks','Data Pipelines'],80],
-      ['DB','Databases',['MongoDB','Pinecone','SQLite'],75],
-      ['GIT','Dev Tools',['Git / GitHub','Vercel','CI/CD Fundamentals'],78],
-      ['📊','Business',['Business Analysis','Market Research','Technical Documentation','Problem Solving'],82]
-    ],
-    hire:{
-      sub:'Final-year B.Tech IT student ready to join your clan!',
-      headline:'Looking for internships and entry-level roles',
-      bio:'I am a final-year B.Tech IT student looking for a team where I can mix technical work with real business problems: AI features, automation and product thinking. Based in Mehsana, Gujarat.',
-      cards:[
-        ['🤖 Build AI Assistants','RAG pipelines and LLM apps that make scattered information easy to search.'],
-        ['⚡ Automate Workflows','n8n, webhooks and APIs that remove repetitive manual steps.'],
-        ['📊 Bridge Business & Tech','Requirement analysis, market research and clear technical documentation.']
-      ]
-    }
-  },
-  friend:{
-    id:'friend',
-    name:'VED PATEL',
-    short:'VED',
-    tag:'#VED5258 • TH 18',
-    xp:'21',
-    league:'TITAN II • 4,450',
-    subtitle:'DevOps • Linux & Docker • Cybersecurity',
-    scenery:'future',
-    email:'patelved5258@gmail.com',
-    cv:'mailto:patelved5258@gmail.com?subject=Requesting%20Ved%20Patel%20CV',
-    github:'https://github.com/patelved546513546',
-    linkedin:'https://www.linkedin.com/in/vedpatel5258',
-    aboutHtml:'<p>Motivated Computer Engineering student with hands-on experience in Linux environments, Open edX platform administration, Docker-based workflows, and system configuration. Focused on DevOps, system reliability, and cybersecurity.</p>'+
-      '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.26 / 10</span><span>💼 3 Internships</span><span>🌐 English • Hindi • Gujarati</span></div>'+
-      '<p style="margin-top:14px"><a class="btn gd" href="mailto:patelved5258@gmail.com?subject=Requesting%20Ved%20Patel%20CV">📧 REQUEST CV</a></p>',
-    eduHtml:'<div class="card"><h3>🎓 B.Tech in Computer Engineering</h3>'+
-      '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana (2023 – Present). CGPA: 7.26.</p>'+
-      E(0,['Linux Administration','Docker','Bash Scripting','Networking','Python','SQL & MongoDB','Cybersecurity','Cloud Computing'])+
-      '</div>',
-    cert:[
-      ['💼','Ganpat University — IT Dept (Feb–May 2026)','Open edX LMS Administrator & Frontend Developer Intern',''],
-      ['💼','Vodafone Idea VOIS (Sep–Oct 2025)','Conversational Data Analysis with LLMs — Virtual Intern',''],
-      ['💼','IBM SkillsBuild (Sep–Oct 2025)','Artificial Intelligence & Cloud Technology Intern',''],
-      ['⭐','Google','Google Cloud Cybersecurity Certificate',''],
-      ['⭐','Cisco','Introduction to Cybersecurity','']
-    ],
-    projects:[
-      {n:'Open edX Ulmo & MFEs',d:'Feb–May 2026',s:'Ganpat University — IT Dept',img:'castle',c:'#2a62c9',
-       t:['Open edX','Linux','Python','Micro-Frontends','SMTP'],
-       b:['Participated in Open edX migration and configuration tasks for the Ulmo release.',
-          'Customized LMS frontend, themes, navigation, and Micro-Frontends (MFEs).',
-          'Automated student onboarding & enrollment with Python scripts and configured SMTP & system services.']},
-      {n:'Linux & Docker Practice Lab',d:'Personal Project',s:'DevOps & Infrastructure',img:'lab',c:'#4a9a1a',
-       t:['Linux','Docker','Service Management','Bash'],
-       b:['Built Linux-based environments and Docker containers for hands-on infrastructure workflows.',
-          'Practiced service management, configuration updates, and system troubleshooting.']},
-      {n:'Cybersecurity Testing Lab',d:'Personal Project',s:'Security & Vulnerability Analysis',img:'hut',c:'#c4331d',
-       t:['Kali Linux','Metasploitable2','Vulnerability Analysis'],
-       b:['Built an isolated security testing lab using Kali Linux and Metasploitable2.',
-          'Performed enumeration, vulnerability analysis, and Linux system exploration.']}
-    ],
-    skills:[
-      ['🐳','Systems &amp; DevOps',['Docker & Container Mgmt','Linux Administration','Bash Scripting','Networking Fundamentals'],90],
-      ['🛡️','Security',['Cybersecurity Tools','Kali Linux','Metasploit'],82],
-      ['PY','Code &amp; DB',['Python Automation','SQL & MongoDB','HTML / CSS / JS','Node.js'],84],
-      ['GIT','Dev Tools',['Git / GitHub','Open edX & MFEs','MS Office'],85],
-      ['🤝','Soft Skills',['Problem Solving','Adaptability','Communication','Team Collaboration'],88]
-    ],
-    hire:{
-      sub:'Computer Engineering student ready for DevOps, Linux & Security roles!',
-      headline:'Open to DevOps, Cloud & Cybersecurity internships',
-      bio:'Based in Mehsana, Gujarat (+91-7383544236). Hands-on experience in Linux, Docker, Open edX administration, and AI/Cloud workflows.',
-      cards:[
-        ['🐳 Linux &amp; Docker','Containerized workflows, service management, and Bash automation.'],
-        ['🛡️ Cybersecurity','Kali Linux, Metasploitable2, enumeration &amp; vulnerability analysis.'],
-        ['⚙️ Platform Ops','Open edX Ulmo migration, MFEs, Python onboarding scripts &amp; SMTP.']
-      ]
-    }
-  }
-};
+const CERT=[
+  ['⭐','Saylor University','CS205: Building with Artificial Intelligence','https://learn.saylor.org/admin/tool/certificate/index.php?code=1537686199DP'],
+  ['⭐','Saylor University','ENGL210: Technical Writing','https://learn.saylor.org/admin/tool/certificate/index.php?code=6475734469DP'],
+  ['⭐','Cisco Networking Academy','Python Essentials 2','https://www.credly.com/earner/earned/badge/31d09427-4cf4-47cf-b003-9a4423fa06ec'],
+  ['⭐','GDG-OC UVPCE','Google Cloud Study Jams 2025','https://verification.givemycertificate.com/v/50fa77fb-331f-461e-8b92-b81154c06831'],
+  ['🏅','IBM Skills Build','Generative AI: From Prompt to Production',''],
+  ['🏅','Skill India','Junior Software Engineer','']
+];
 
-let currentVillage=new URLSearchParams(location.search).get('village')==='friend'?'friend':'dhruv';
-const curV=()=>VILLAGES[currentVillage];
+const PJ=[
+  {n:'CampusMate AI',d:'June 2025',s:'Academic project',img:'lab',c:'#2a62c9',
+   t:['Python','LlamaIndex','Vector Search','LLM APIs','RAG'],
+   b:['Campus assistant that turns scattered PDFs, portals and notices into one question-answering system.',
+      'RAG workflow designed around real student pain points, giving accurate, context-aware answers to academic and admin queries.',
+      'Scalable design: new departments and data sources plug in with minimal changes.']},
+  {n:'Blog to LinkedIn Pipeline',d:'May 2026',s:'Automated content pipeline',img:'hut',c:'#4a9a1a',
+   t:['n8n','REST APIs','Webhooks','Gemini API'],
+   b:['n8n workflow that turns article URLs or topics into blogs written in my own style.',
+      'Email approval step before anything is published to Blogger.',
+      'Generates a matching LinkedIn post from the live blog URL, fully automated end to end.']},
+  {n:'BurnerTools',d:'July 2026',s:'Developer utility platform',img:'castle',c:'#c4331d',
+   t:['Next.js','Tailwind CSS','Vercel','Prompt Engineering'],
+   link:'https://burnertools.com',
+   b:['Live platform (burnertools.com) with real-time developer formatters and secure local AES encryption.',
+      'Built fast by directing AI agents with prompt engineering to produce responsive Next.js components.',
+      'Deployed on Vercel with custom DNS, live analytics and technical SEO (sitemaps, metadata).']}
+];
 
-function applyVillage(id,useDefaultScenery=true){
-  currentVillage=VILLAGES[id]?id:'dhruv';
-  const d=curV();
-  $('#title h1').textContent=d.name;
-  $('#title p').textContent=d.subtitle;
-  $('#pc .xp-star b').textContent=d.xp;
-  $('#pc .pc-info span').textContent=d.short;
-  $('#pc .pc-info small').textContent=d.tag;
-  $('#pc .pc-trophy b').textContent=d.league;
-  $('#cvLink').href=d.cv;
-  $('#ghLink').href=d.github;
-  $('#liLink').href=d.linkedin;
-  const vb=$('#visitBtn'),vl=$('#visitLbl');
-  if(currentVillage==='friend'){
-    vb.classList.add('home');
-    vl.textContent='DHRUV PATEL';
-  }else{
-    vb.classList.remove('home');
-    vl.textContent='VED PATEL';
-  }
-  if(useDefaultScenery)applyScenery(d.scenery);
-  try{
-    const u=new URL(location.href);
-    if(currentVillage==='friend')u.searchParams.set('village','friend');
-    else u.searchParams.delete('village');
-    history.replaceState(null,'',u);
-  }catch(e){}
-}
-
-let switchingVillage=false;
-function visitVillage(nextId){
-  if(switchingVillage)return;
-  switchingVillage=true;
-  close();
-  const ov=$('#cloudTransition'),vid=$('#cloudTransVid'),lbl=$('#cloudTransLbl');
-  const target=VILLAGES[nextId]||VILLAGES.dhruv;
-  lbl.textContent=nextId==='friend'?'Visiting Ved Patel\'s Village...':'Returning to Dhruv\'s Village...';
-  ov.classList.add('on');
-  vid.currentTime=0;
-  vid.play().catch(()=>{});
-  blip(580);
-  setTimeout(()=>{
-    applyVillage(nextId,true);
-    resetCam();
-  },460);
-  setTimeout(()=>{
-    ov.classList.remove('on');
-    setTimeout(()=>{vid.pause();switchingVillage=false},460);
-  },1100);
-}
-
-$('#visitBtn').onclick=()=>{visitVillage(currentVillage==='dhruv'?'friend':'dhruv')};
-applyVillage(currentVillage,false);
+const SK=[
+  ['PY','Languages',['Python','JavaScript','SQL','Java'],90],
+  ['AI','AI &amp; LLM',['Gemini &amp; ChatGPT APIs','RAG Pipelines','Prompt Engineering','Vector Embeddings'],85],
+  ['⚡','Automation',['n8n','REST API','Webhooks','Data Pipelines'],80],
+  ['DB','Databases',['MongoDB','Pinecone','SQLite'],75],
+  ['GIT','Dev Tools',['Git / GitHub','Vercel','CI/CD Fundamentals'],78],
+  ['📊','Business',['Business Analysis','Market Research','Technical Documentation','Problem Solving'],82]
+];
 
 const V={
-  about:()=>['⚔️ About '+curV().short,
+  about:()=>['⚔️ About Me',
     '<div class="ab"><div class="por"><img src="assets/king.webp" alt=""><img src="assets/queen.webp" alt=""></div>'+
     '<div><div class="tabs" id="tb"></div><div id="tc"></div></div></div>'],
   proj:()=>['🏗️ Projects','<div id="pv"></div><div class="nv"><button id="pp" aria-label="Previous">&lt;</button><span id="dts"></span><button id="pn" aria-label="Next">&gt;</button></div>'],
-  skills:()=>['⚡ Skills','<div class="g2">'+curV().skills.map(s=>
+  skills:()=>['⚡ Skills','<div class="g2">'+SK.map(s=>
     '<div class="card"><span class="ic">'+s[0]+'</span><h3>'+s[1]+'</h3>'+E(0,s[2])+
     '<div class="skill-bar"><div class="skill-fill" style="width:'+s[3]+'%"></div></div>'+
     '</div>').join('')+'</div>'],
-  hire:()=>{const h=curV().hire,d=curV();return['🏆 Hire Me',
+  hire:()=>['🏆 Hire Me',
     '<div class="upgrade-banner"><h3 class="st">⚡ AVAILABLE FOR HIRE ⚡</h3>'+
-    '<p>'+h.sub+'</p></div>'+
-    '<div class="card" style="margin-bottom:14px"><h3>'+h.headline+'</h3>'+
-    '<p>'+h.bio+'</p></div>'+
-    '<div class="g2">'+h.cards.map(c=>'<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>').join('')+'</div>'+
+    '<p>Final-year B.Tech IT student ready to join your clan!</p></div>'+
+    '<div class="card" style="margin-bottom:14px"><h3>Looking for internships and entry-level roles</h3>'+
+    '<p>I am a final-year B.Tech IT student looking for a team where I can mix technical work with real business problems: AI features, automation and product thinking. Based in Mehsana, Gujarat.</p></div>'+
+    '<div class="g2">'+
+    '<div class="card"><h3>🤖 Build AI Assistants</h3><p>RAG pipelines and LLM apps that make scattered information easy to search.</p></div>'+
+    '<div class="card"><h3>⚡ Automate Workflows</h3><p>n8n, webhooks and APIs that remove repetitive manual steps.</p></div>'+
+    '<div class="card"><h3>📊 Bridge Business & Tech</h3><p>Requirement analysis, market research and clear technical documentation.</p></div>'+
+    '</div>'+
     '<p style="margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">'+
-    '<a class="btn" href="mailto:'+d.email+'">✉️ EMAIL ME</a>'+
-    '<a class="btn gd" href="'+d.cv+'" target="_blank" rel="noopener">📄 VIEW CV</a>'+
-    '<a class="btn bl" href="'+d.linkedin+'" target="_blank" rel="noopener">💼 LINKEDIN</a></p>']},
+    '<a class="btn" href="mailto:dppatel3125@gmail.com">✉️ EMAIL ME</a>'+
+    '<a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 VIEW CV</a>'+
+    '<a class="btn bl" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener">💼 LINKEDIN</a></p>'],
   contact:()=>['💬 Clan Chat','<div class="ch" id="cc"></div><div class="cin"><input id="ci" autocomplete="off" aria-label="Your reply"><button class="btn" id="cs">SEND</button></div>'],
   scenery:()=>['🎨 Change Scenery',
     '<p style="margin-bottom:14px">Pick a village scenery! Zoom out (<strong>&minus;</strong> or scroll) to admire the full map.</p>'+
@@ -1662,6 +1486,20 @@ const V={
     '</div>']
 };
 
+const TAB={
+  About:'<p>B.Tech Information Technology student with hands-on experience in AI and automation. I like understanding business requirements, explaining technical solutions clearly, and building products that solve real customer problems.</p>'+
+    '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.25 / 10</span><span>🚀 3 projects shipped</span><span>🌐 English • Hindi • Gujarati</span></div>'+
+    '<p style="margin-top:14px"><a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 DOWNLOAD CV</a></p>',
+  Education:'<div class="card"><h3>🎓 B.Tech in Information Technology</h3>'+
+    '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana. Expected June 2027. CGPA 7.25/10.</p>'+
+    E(0,['Python','DSA','DBMS','Operating Systems','OOP','Software Engineering','Computer Networks','AI','Machine Learning'])+
+    '</div>',
+  Achievements:CERT.map(c=>
+    (c[3]?'<a class="ac" href="'+c[3]+'" target="_blank" rel="noopener">':'<div class="ac">')+
+    '<b>'+c[0]+'</b><span><b style="font:400 17px CB;color:var(--br);-webkit-text-stroke:0">'+c[1]+'</b><br>'+c[2]+'</span>'+
+    (c[3]?'</a>':'</div>')).join('')
+};
+
 let cur=0,lastFocus=null;
 function open(k){
   lastFocus=document.activeElement;
@@ -1671,15 +1509,6 @@ function open(k){
   setTimeout(()=>$('#cl').focus(),50);
 
   if(k=='about'){
-    const d=curV();
-    const TAB={
-      About:d.aboutHtml,
-      Education:d.eduHtml,
-      Achievements:d.cert.map(c=>
-        (c[3]?'<a class="ac" href="'+c[3]+'" target="_blank" rel="noopener">':'<div class="ac">')+
-        '<b>'+c[0]+'</b><span><b style="font:400 17px CB;color:var(--br);-webkit-text-stroke:0">'+c[1]+'</b><br>'+c[2]+'</span>'+
-        (c[3]?'</a>':'</div>')).join('')
-    };
     const tb=$('#tb');
     tb.setAttribute('role','tablist');
     Object.keys(TAB).forEach((n,i)=>{
@@ -1692,7 +1521,6 @@ function open(k){
   }
   if(k=='proj'){
     cur=0;
-    const PJ=curV().projects,gh=curV().github;
     const draw=()=>{
       const p=PJ[cur];
       $('#pv').innerHTML='<div class="pj"><div class="bn" style="background:linear-gradient(135deg,'+p.c+',#1a2538)">'+
@@ -1701,7 +1529,7 @@ function open(k){
         '<div class="pb"><b style="color:var(--br)">'+p.s+'</b>'+E(0,p.t)+
         '<ul>'+p.b.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
         (p.link?'<a class="btn" href="'+p.link+'" target="_blank" rel="noopener">🌐 VISIT SITE</a> ':'')+
-        '<a class="btn bl" href="'+gh+'" target="_blank" rel="noopener">💻 GITHUB</a></div></div>';
+        '<a class="btn bl" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener">💻 GITHUB</a></div></div>';
       $('#dts').innerHTML=PJ.map((_,i)=>'<i class="dt'+(i==cur?' on':'')+'" style="display:inline-block;margin:0 4px"></i>').join('');
     };
     draw();
@@ -1738,7 +1566,7 @@ addEventListener('keydown',e=>{
 
 /* ============ CHAT ============ */
 function chat(){
-  const L=$('#cc'),I=$('#ci'),S=$('#cs'),dV=curV();let n=0,d={};
+  const L=$('#cc'),I=$('#ci'),S=$('#cs');let n=0,d={};
   const say=(t,me,html)=>{
     const e=document.createElement('div');e.className='msg'+(me?' me':'');
     e.innerHTML=(me?'':'<img src="assets/king.webp" alt="">')+'<p></p>';
@@ -1747,7 +1575,7 @@ function chat(){
   };
   const Q=['⚔️ Greetings, Chief! What is your name?',
            '📧 What is your email, so I can reply?',
-           '💬 Great. What would you like to tell '+dV.name+'?'];
+           '💬 Great. What would you like to tell Dhruv?'];
   const PH=['Type your name...','Type your email...','Type your message...'];
   say(Q[0]);I.placeholder=PH[0];I.focus();
 
@@ -1759,12 +1587,12 @@ function chat(){
       setTimeout(()=>say((n==1?'Nice to meet you, '+d[0]+'! ':'')+Q[n]),450);
       I.placeholder=PH[n];
     } else {
-      const u='mailto:'+dV.email+'?subject='+encodeURIComponent('Hello from your portfolio, '+d[0])+
+      const u='mailto:dppatel3125@gmail.com?subject='+encodeURIComponent('Hello from your portfolio, '+d[0])+
         '&body='+encodeURIComponent(d[2]+'\n\n'+d[0]+'\n'+d[1]);
       setTimeout(()=>{
         say('🎉 Message ready! <a class="btn" style="font-size:16px;padding:3px 18px" href="'+u+'">📧 OPEN EMAIL</a> <button type="button" class="btn gd" id="cpMail" style="font-size:16px;padding:3px 16px">📋 COPY EMAIL</button>',0,1);
         const cp=$('#cpMail');
-        if(cp)cp.onclick=()=>{navigator.clipboard?.writeText(dV.email).then(()=>{cp.textContent='✅ COPIED!'}).catch(()=>{cp.textContent=dV.email})};
+        if(cp)cp.onclick=()=>{navigator.clipboard?.writeText('dppatel3125@gmail.com').then(()=>{cp.textContent='✅ COPIED!'}).catch(()=>{cp.textContent='dppatel3125@gmail.com'})};
       },450);
       I.disabled=S.disabled=true;
       setTimeout(()=>location.href=u,1200);

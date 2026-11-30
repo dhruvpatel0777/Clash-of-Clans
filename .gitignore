@@ -3,5 +3,6 @@ building/
 Character/
 m2-res_858p.mp4
 Scenery_Ingame_*.png
+*.zip
 .DS_Store
 Thumbs.db
