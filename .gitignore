@@ -1,0 +1,7 @@
+# Raw source folders/files already copied or optimized into assets/
+building/
+Character/
+m2-res_858p.mp4
+Scenery_Ingame_*.png
+.DS_Store
+Thumbs.db

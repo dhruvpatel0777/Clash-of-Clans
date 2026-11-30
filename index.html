@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dhruv Patel | AI & Automation Builder – CoC Village</title>
 <meta name="description" content="Dhruv Patel: B.Tech IT student building AI assistants, RAG pipelines and n8n automations. Explore my village.">
+<meta name="theme-color" content="#5c9a2f">
+<meta property="og:title" content="Dhruv Patel | AI & Automation Builder – CoC Village">
+<meta property="og:description" content="Interactive Clash of Clans themed portfolio for Dhruv Patel. Explore projects, skills, and clan chat.">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/townhall.webp">
 <style>
 @font-face{font-family:CB;src:url(assets/ClashBold.ttf);font-display:swap}
@@ -20,7 +24,7 @@ html,body{height:100%;overflow:hidden}
 body{
   font-family:CR,sans-serif;font-size:17px;line-height:1.45;color:var(--ink);
   user-select:none;
-  background:url(assets/ground.webp) 0 0/160px 210px,url(assets/ground.webp) 80px 105px/160px 210px,#5c9a2f;
+  background:#467621;
 }
 
 /* Vignette overlay */
@@ -55,8 +59,11 @@ body::after{
 }
 
 /* ============== STAGE ============== */
+body{cursor:grab}
+body.dragging{cursor:grabbing}
 #stage{position:fixed;left:50%;top:50%;transform-origin:center;z-index:2}
 #stage>*{position:absolute}
+#sceneryImg,#sceneryCanvas{left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 
 /* Clouds */
 .cloud{
@@ -81,23 +88,23 @@ body::after{
 
 /* Building plaques */
 .plq{
-  position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);
-  white-space:nowrap;font-family:CB;font-size:19px;color:#fff;
+  position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+  white-space:nowrap;font-family:CB;font-size:15px;color:#fff;
   background:linear-gradient(180deg,#7a4a22,#4f2d12);
-  border:4px solid var(--ink);border-radius:12px;padding:2px 18px;
+  border:3px solid var(--ink);border-radius:10px;padding:1px 12px;
   text-shadow:0 2px 0 var(--ink);
-  box-shadow:0 5px 0 #2a1708,0 8px 12px rgba(0,0,0,.4);
+  box-shadow:0 4px 0 #2a1708,0 6px 10px rgba(0,0,0,.4);
   animation:bob 2.4s ease-in-out infinite;
 }
-@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-4px)}}
 
 /* Level badges on buildings */
 .lvl-badge{
-  position:absolute;left:50%;top:-10px;transform:translateX(-50%);
-  width:36px;height:36px;border-radius:50%;
+  position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+  width:30px;height:30px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#ffe9a0,var(--g2));
-  border:4px solid var(--ink);display:grid;place-items:center;
-  font:400 18px CB;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  border:3px solid var(--ink);display:grid;place-items:center;
+  font:400 15px CB;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
   box-shadow:0 3px 0 #000;z-index:1;
 }
 
@@ -114,8 +121,42 @@ body::after{
   border-top:8px solid var(--g);
 }
 
-.tp{transform:translate(-50%,-100%);background-repeat:no-repeat;pointer-events:none;image-rendering:auto}
+.tp{transform:translate(-50%,-100%);background-repeat:no-repeat;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 4px 2px rgba(0,0,0,.38))}
 .sp{transform:translate(-50%,-100%)}
+.bldr{
+  width:72px;height:58px;transform:translate(-50%,-100%);pointer-events:none;
+  filter:drop-shadow(0 6px 4px rgba(0,0,0,.38));
+}
+.bldr img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:bottom center}
+.bldr.walk img{animation:bWalk .28s ease-in-out infinite alternate}
+.bldr.hammer img{animation:bHammer .32s ease-in-out infinite alternate}
+@keyframes bWalk{
+  0%{transform:translateY(0) scale(1.05,.94) rotate(-4deg)}
+  100%{transform:translateY(-8px) scale(.96,1.05) rotate(4deg)}
+}
+@keyframes bHammer{
+  0%{transform:translateY(0) scale(1.04,.95) rotate(-6deg)}
+  100%{transform:translateY(-3px) scale(.98,1.03) rotate(8deg)}
+}
+.bldr-hammer{
+  position:absolute;right:-6px;top:6px;width:30px;height:30px;
+  pointer-events:none;transform-origin:bottom left;display:none;
+  animation:hSwing .32s ease-in-out infinite alternate;
+}
+.bldr.hammer .bldr-hammer{display:block}
+@keyframes hSwing{
+  0%{transform:rotate(-55deg)}
+  100%{transform:rotate(28deg)}
+}
+.bldr-spark{
+  position:absolute;right:-16px;top:16px;width:16px;height:16px;pointer-events:none;
+  display:none;
+}
+.bldr.hammer .bldr-spark{display:block;animation:bSpark .64s ease-out infinite}
+@keyframes bSpark{
+  0%{transform:translate(0,0) scale(.5);opacity:1}
+  100%{transform:translate(10px,-22px) scale(1.3);opacity:0}
+}
 .ring{
   width:50px;height:24px;border:4px solid var(--g);border-radius:50%;
   transform:translate(-50%,-50%);animation:rg .7s forwards;pointer-events:none;
@@ -126,23 +167,24 @@ body::after{
 #hud{position:fixed;z-index:10;inset:0;pointer-events:none}
 #hud>*{position:absolute;pointer-events:auto}
 
-/* Player card (CoC XP + Name + Tag) */
+/* Player card (CoC XP + Name + Tag + League) */
 #pc{
-  top:12px;left:12px;display:flex;align-items:center;gap:0;
+  top:12px;left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
   pointer-events:auto;
 }
+.pc-top{display:flex;align-items:center;gap:0}
 .xp-star{
-  position:relative;z-index:2;width:54px;height:54px;flex-shrink:0;
+  position:relative;z-index:2;width:56px;height:56px;flex-shrink:0;
   display:grid;place-items:center;
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));
 }
 .xp-star svg{position:absolute;inset:0;width:100%;height:100%}
 .xp-star b{
   position:relative;z-index:1;
-  font:400 21px CB;color:#fff;line-height:1;
-  -webkit-text-stroke:4px var(--ink);paint-order:stroke fill;
+  font:400 16px CB;color:#fff;line-height:1;
+  -webkit-text-stroke:3.5px var(--ink);paint-order:stroke fill;
   text-shadow:0 2px 0 var(--ink);
-  margin-top:2px;
+  margin-top:0;
 }
 .pc-info{
   margin-left:-16px;
@@ -156,6 +198,22 @@ body::after{
   content:'';position:absolute;left:0;bottom:0;height:4px;width:68%;
   background:linear-gradient(90deg,#48b8ff,#7ce0ff);
   box-shadow:0 0 6px #48b8ff;
+}
+.pc-trophy{
+  display:flex;align-items:center;gap:6px;margin-left:8px;
+  background:linear-gradient(180deg,rgba(32,44,68,.92) 0%,rgba(16,22,36,.95) 100%);
+  border:3px solid var(--ink);border-radius:10px;
+  padding:2px 12px 2px 6px;
+  box-shadow:0 3px 0 #0a0f1a,inset 0 1px 0 rgba(255,255,255,.15);
+}
+.pc-league{
+  width:30px;height:30px;flex-shrink:0;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));
+}
+.pc-trophy b{
+  font:400 14px CB;color:var(--g);letter-spacing:.03em;
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  text-shadow:0 2px 0 var(--ink);
 }
 #pc span{
   font-family:CB;color:#fff;font-size:19px;display:block;line-height:1.1;
@@ -175,7 +233,6 @@ body::after{
 #title h1{
   font-size:clamp(36px,6vw,80px);line-height:1;color:var(--g);
   -webkit-text-stroke:10px var(--ink);
-  transform:rotate(-1.5deg);
   text-shadow:0 6px 0 var(--ink),0 8px 20px rgba(0,0,0,.5);
 }
 #title p{
@@ -187,6 +244,46 @@ body::after{
 }
 
 /* Title */
+
+/* Zoom controls */
+#zoomCtl{
+  right:14px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+}
+.zb{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;cursor:pointer;font:400 24px CB;line-height:1;
+  background:linear-gradient(180deg,#5a6f94,#2b3a52);
+  border:4px solid var(--ink);
+  box-shadow:0 5px 0 #11182a,inset 0 1px 0 #aebbd6,0 6px 12px rgba(0,0,0,.4);
+  transition:transform .12s,filter .12s;
+  text-shadow:0 2px 0 var(--ink);
+}
+.zb:hover{filter:brightness(1.15);transform:scale(1.06)}
+.zb:active{transform:translateY(3px);box-shadow:0 1px 0 #11182a}
+.zb.rst{font-size:17px;background:linear-gradient(180deg,#ffe266,var(--g2));color:var(--ink);text-shadow:none}
+#zoomLbl{
+  font:400 12px CB;color:#fff;background:rgba(16,22,36,.85);
+  border:2px solid var(--ink);border-radius:8px;padding:2px 7px;
+  text-shadow:0 1px 0 #000;pointer-events:none;
+}
+
+/* Scenery picker cards */
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.sc-card{
+  display:flex;flex-direction:column;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,var(--paper),#d4c394);
+  border:4px solid #a98a55;border-radius:14px;overflow:hidden;
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);padding:0;font-family:CR,sans-serif;color:var(--ink);
+}
+.sc-card:hover{transform:translateY(-4px);border-color:var(--ink)}
+.sc-card.on{border-color:var(--g2);box-shadow:0 0 0 3px var(--g),0 8px 18px rgba(0,0,0,.28)}
+.sc-prev{height:92px;position:relative;border-bottom:4px solid var(--ink);display:flex;align-items:flex-end;justify-content:space-between;padding:8px 12px}
+.sc-badge{font:400 12px CB;color:#fff;background:var(--ink);padding:2px 10px;border-radius:10px}
+.sc-body{padding:10px 14px 12px}
+.sc-body h3{margin-bottom:2px;font-size:20px}
+.sc-body p{font-size:14px;opacity:.85}
 
 /* Bottom dock */
 #dock{
@@ -205,6 +302,28 @@ body::after{
 .rb:active{transform:translateY(3px);box-shadow:0 1px 0 #11182a}
 .rb svg{width:26px;height:26px;fill:#fff}
 .rb.off svg{opacity:.4}
+.rb.visit{
+  width:auto;padding:0 16px;gap:8px;display:flex;align-items:center;
+  background:linear-gradient(180deg,#9be83c,#4a9a1a);
+  box-shadow:0 6px 0 #2d6a0a,inset 0 1px 0 #d4ff9c,0 8px 14px rgba(0,0,0,.4);
+  font-size:15px;letter-spacing:.02em;white-space:nowrap;
+}
+.rb.visit.home{
+  background:linear-gradient(180deg,#ffe266,var(--g2));color:var(--ink);
+  box-shadow:0 6px 0 #9a6a00,inset 0 1px 0 #fff6b3,0 8px 14px rgba(0,0,0,.4);
+}
+#cloudTransition{
+  position:fixed;inset:0;z-index:90;background:#fff;overflow:hidden;
+  opacity:0;pointer-events:none;transition:opacity .45s ease;
+}
+#cloudTransition.on{opacity:1;pointer-events:auto}
+#cloudTransVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#cloudTransLbl{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  font:400 clamp(24px,4vw,42px) CB;color:#fff;text-align:center;
+  -webkit-text-stroke:6px var(--ink);paint-order:stroke fill;
+  text-shadow:0 4px 0 var(--ink);white-space:nowrap;
+}
 
 /* ============== BUTTONS ============== */
 .btn{
@@ -222,16 +341,59 @@ body::after{
 .btn:hover{filter:brightness(1.12)}
 .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
 
-/* ============== GATE / LOADING SCREEN ============== */
+/* ============== GATE / WHITE CLOUD LOADING SCREEN ============== */
 #gate{
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;
-  background:radial-gradient(ellipse at center,rgba(40,90,20,.55),rgba(5,20,5,.92)),
-             url(assets/ground.webp) 0 0/160px 210px;
-  transition:opacity .6s;
+  background:#ffffff;
+  overflow:hidden;
+  transition:opacity .9s ease,transform .9s ease;
 }
-#gate img{width:min(420px,80vw);animation:pop 1.2s both}
-#gate p{color:#fff;font:400 20px CR;margin:8px 0 24px;text-shadow:0 2px 4px #000}
-#gate small{display:block;color:#ddd;max-width:460px;margin:24px auto 0;font-size:12px;opacity:.8;padding:0 14px}
+#gate.parting{opacity:0;transform:scale(1.18);pointer-events:none}
+#cloudVid{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;pointer-events:none;user-select:none;
+}
+/* Soft white cloud puffs masking baked-in "Searching for opponents...", magnifying glass, chat icon & "Return Home" */
+.cloud-mask{
+  position:absolute;pointer-events:none;border-radius:50%;
+  filter:blur(18px);
+}
+.cloud-mask.center{
+  left:50%;top:48%;transform:translate(-50%,-50%);
+  width:min(640px,78vw);height:min(360px,48vh);
+  background:radial-gradient(ellipse at center,#fffdf8 48%,#fff9ec 72%,rgba(255,255,255,0) 100%);
+}
+.cloud-mask.home{
+  left:-4%;bottom:-4%;
+  width:max(260px,24vw);height:max(240px,34vh);
+  background:radial-gradient(ellipse at center,#ffffff 55%,#f6f8fb 78%,rgba(255,255,255,0) 100%);
+}
+.cloud-mask.chat{
+  left:-3%;top:44%;transform:translateY(-50%);
+  width:max(160px,14vw);height:max(180px,26vh);
+  background:radial-gradient(ellipse at center,#ffffff 55%,#f6f8fb 78%,rgba(255,255,255,0) 100%);
+}
+.gate-ui{position:relative;z-index:2;padding:0 16px}
+.gate-ui img{width:min(420px,80vw);animation:pop 1.2s both;filter:drop-shadow(0 8px 18px rgba(0,0,0,.22))}
+#gateBuilder{
+  position:absolute;left:-2%;bottom:0;z-index:1;
+  height:min(72vh,580px);width:auto;max-width:none;
+  pointer-events:none;user-select:none;
+  animation:pop 1.1s both;
+}
+@media(max-width:760px){
+  #gateBuilder{height:min(36vh,260px);left:-10%}
+}
+#gate p{
+  color:#fff;font:400 22px CB;margin:8px 0 22px;
+  -webkit-text-stroke:5px var(--ink);paint-order:stroke fill;
+  text-shadow:0 3px 0 var(--ink);letter-spacing:.02em;
+}
+#gate small{
+  display:block;color:var(--ink);max-width:460px;margin:22px auto 0;
+  font-size:12px;opacity:.75;font-weight:600;
+  background:rgba(255,255,255,.65);padding:4px 12px;border-radius:10px;
+}
 
 /* Loading bar */
 .load-bar{
@@ -259,7 +421,7 @@ body::after{
 }
 #mod.on{display:grid}
 .win{
-  position:relative;width:min(920px,100%);max-height:calc(100vh - 28px);
+  position:relative;width:min(920px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
   display:flex;flex-direction:column;
   background:var(--cream);
   border:6px solid var(--ink);border-radius:20px;
@@ -287,6 +449,7 @@ body::after{
 /* Close button */
 .x{
   position:absolute;top:-20px;right:-16px;width:52px;height:52px;border-radius:14px;
+  z-index:5;
   border:5px solid var(--ink);
   background:linear-gradient(180deg,#ff7a5c,#c4331d);
   color:#fff;font:400 30px CB;cursor:pointer;
@@ -417,6 +580,7 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
   box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);
   animation:barFill 1s ease-out forwards;
 }
+@keyframes barFill{from{width:0}}
 
 /* Chat */
 .ch{
@@ -458,28 +622,30 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
 .upgrade-banner h3{color:var(--g);font-size:28px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;margin-bottom:4px}
 .upgrade-banner p{color:#cde;font-size:16px}
 
-/* ============== TROOP INFO TOOLTIP ============== */
-.troop-tip{
-  position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
-  background:linear-gradient(180deg,#2b3a52,#1a2538);
-  border:3px solid var(--g);border-radius:10px;
-  padding:4px 12px;white-space:nowrap;
-  font:400 12px CB;color:#fff;text-shadow:0 1px 0 #000;
-  opacity:0;pointer-events:none;transition:opacity .2s;
-  box-shadow:0 4px 8px rgba(0,0,0,.4);
+/* ============== FOOTER ATTRIBUTION ============== */
+#foot{
+  bottom:8px;left:12px;font-size:11px;color:#fff;opacity:.75;
+  text-shadow:0 1px 2px #000;max-width:26vw;text-align:left;
+  pointer-events:none!important;
 }
 
 /* ============== RESPONSIVE ============== */
 @media(max-width:760px){
   body{font-size:16px}
-  #title{top:74px}
+  #title{top:102px}
+  .pc-trophy{padding:1px 8px 1px 4px}
+  .pc-league{width:24px;height:24px}
+  .pc-trophy b{font-size:12px}
   #title p{white-space:nowrap;font-size:12px;padding:0 10px}
   .ab{grid-template-columns:1fr}
   .por img{max-height:130px}
   .rb{width:54px;height:54px;border-radius:14px}
+  #zoomCtl{right:8px;gap:6px}
+  .zb{width:40px;height:40px;font-size:20px;border-radius:12px}
   .hd h2{font-size:28px}
   .bn h3{font-size:28px}.bn img{height:100px}
   .btn{font-size:18px;padding:6px 22px}
+  #foot{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
@@ -494,43 +660,61 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
 <div class="cloud" style="top:55%;animation-delay:-50s;width:220px"></div>
 
 <!-- Village Stage -->
-<div id="stage" aria-label="Interactive village"></div>
+<div id="stage" aria-label="Interactive village">
+  <img id="sceneryImg" src="assets/scenery-10th.png" alt="" aria-hidden="true">
+  <canvas id="sceneryCanvas" width="1500" height="1166" style="display:none" aria-hidden="true"></canvas>
+</div>
 
 <!-- HUD Overlay -->
 <div id="hud">
   <div id="pc">
-    <div class="xp-star">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="xpG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8fe3ff"/>
-            <stop offset="45%" stop-color="#2e95f2"/>
-            <stop offset="100%" stop-color="#1456b8"/>
-          </linearGradient>
-        </defs>
-        <path d="M32 3l7.5 13.5 15.2 2.9-10.6 11.2 1.9 15.4L32 39.4 18 46l1.9-15.4L9.3 19.4l15.2-2.9z" fill="url(#xpG)" stroke="#2a1708" stroke-width="4" stroke-linejoin="round"/>
-      </svg>
-      <b>21</b>
+    <div class="pc-top">
+      <div class="xp-star">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="xpG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8fe3ff"/>
+              <stop offset="45%" stop-color="#2e95f2"/>
+              <stop offset="100%" stop-color="#1456b8"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4l8.4 16.5 18.2 2.8-13 13 3 18.2L32 46l-16.6 8.5 3-18.2-13-13 18.2-2.8z" fill="url(#xpG)" stroke="#2a1708" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <b>21</b>
+      </div>
+      <div class="pc-info">
+        <span>D..P</span>
+        <small>#LVC8U8R09 &bull; TH 18</small>
+      </div>
     </div>
-    <div class="pc-info">
-      <span>D..P</span>
-      <small>#LVC8U8R09</small>
+    <div class="pc-trophy" title="Titan League II">
+      <img class="pc-league" src="assets/titan-league.png" alt="Titan League II">
+      <b>TITAN II &bull; 4,400</b>
     </div>
   </div>
   <div id="title">
     <h1 class="st">DHRUV PATEL</h1>
     <p>AI Builder &bull; Automation &bull; Python</p>
   </div>
-  <div id="dock">
-    <button class="rb" id="snd" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
-    <a class="rb" href="Dhruv_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV">CV</a>
-    <a class="rb" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.8-.26.8-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
-    <a class="rb" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  <div id="zoomCtl" aria-label="Camera zoom controls">
+    <button class="zb" id="zIn" aria-label="Zoom in" title="Zoom In (+)">+</button>
+    <span id="zoomLbl">100%</span>
+    <button class="zb" id="zOut" aria-label="Zoom out" title="Zoom Out (-)">&minus;</button>
+    <button class="zb rst" id="zRst" aria-label="Reset view" title="Center Village (0)">&#8982;</button>
   </div>
+  <div id="dock">
+    <button class="rb visit" id="visitBtn" aria-label="Visit Clanmate">🤝 <span id="visitLbl">CLANMATE</span></button>
+    <button class="rb" id="scnBtn" aria-label="Change scenery" title="Change Scenery"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></button>
+    <button class="rb" id="snd" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+    <a class="rb" id="cvLink" href="Dhruv_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV">CV</a>
+    <a class="rb" id="ghLink" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.8-.26.8-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+    <a class="rb" id="liLink" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  </div>
+  <div id="foot">Fan-made portfolio. Clash of Clans art &amp; characters &copy; Supercell. Not affiliated.</div>
 </div>
 
 <!-- Modal -->
-<div id="mod" role="dialog" aria-modal="true">
+<div id="mod" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="win">
     <button class="x" id="cl" aria-label="Close">X</button>
     <div class="hd"><h2 class="st" id="mt"></h2></div>
@@ -538,14 +722,30 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
   </div>
 </div>
 
-<!-- Gate / Loading Screen -->
-<div id="gate"><div>
-  <img src="assets/logo.webp" alt="Clash of Clans">
-  <p>Dhruv Patel's Portfolio Village</p>
-  <div class="load-bar"><div class="load-fill"></div></div>
-  <button class="btn" id="go">⚔️ TAP TO ENTER ⚔️</button>
-  <small>Fan-made portfolio. Clash of Clans art, characters and music &copy; Supercell. Not affiliated with or endorsed by Supercell. Not for commercial use.</small>
-</div></div>
+<!-- White Cloud Village-Switch Transition -->
+<div id="cloudTransition" aria-hidden="true">
+  <video id="cloudTransVid" src="assets/clouds.mp4" muted loop playsinline preload="auto"></video>
+  <div class="cloud-mask center"></div>
+  <div class="cloud-mask home"></div>
+  <div class="cloud-mask chat"></div>
+  <div id="cloudTransLbl">Visiting Clanmate...</div>
+</div>
+
+<!-- Gate / White Cloud Loading Screen -->
+<div id="gate">
+  <video id="cloudVid" src="assets/clouds.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="cloud-mask center" aria-hidden="true"></div>
+  <div class="cloud-mask home" aria-hidden="true"></div>
+  <div class="cloud-mask chat" aria-hidden="true"></div>
+  <img id="gateBuilder" src="assets/builder.png" alt="Clash of Clans Builder waving">
+  <div class="gate-ui">
+    <img src="assets/logo.webp" alt="Clash of Clans">
+    <p>Dhruv Patel's Portfolio Village</p>
+    <div class="load-bar"><div class="load-fill"></div></div>
+    <button class="btn" id="go">⚔️ TAP TO ENTER ⚔️</button>
+    <small>Fan-made portfolio. Clash of Clans art, characters and music &copy; Supercell. Not affiliated with or endorsed by Supercell. Not for commercial use.</small>
+  </div>
+</div>
 
 <script src="assets/sprites.js"></script>
 <script>
@@ -564,104 +764,639 @@ a.ac:hover{background:#ecd9a3;transform:translateX(4px)}
   }
 })();
 
-/* ============ CORE ============ */
+/* ============ SCENERIES & WORLD ============ */
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),st=$('#stage');
-let W=1280,H=720,land=true;
-const LAY={l:{th:[640,480],lab:[250,430],cas:[1020,440],camp:[330,650],hut:[960,650]},
-           p:{th:[360,540],lab:[165,330],cas:[560,330],camp:[165,900],hut:[560,900]}};
+const W=3000,H=2333,CX=1500,CY=1026,RX=870,RY=676;
+const CW=1500,CH=1166;
+st.style.width=W+'px';st.style.height=H+'px';
+
+// Preload textures only if user picks the procedural Classic fallback
+const TEX={};
+let texLoaded=0;
+function loadClassicTex(){
+  if(texLoaded>0)return;
+  ['ground','tree','bush'].forEach(k=>{
+    const img=new Image();
+    img.onload=()=>{TEX[k]=img;texLoaded++;if(texLoaded===3&&currentScenery==='classic')renderScenery('classic')};
+    img.src='assets/'+k+'.webp';
+  });
+}
+
+const SCENERIES={
+  clash10:{
+    name:'10th Clashiversary',
+    desc:'Official 10th anniversary scenery with lava cliffs, waterfalls & icy coast.',
+    badge:'Anniversary',
+    img:'assets/scenery-10th.png',
+    filter:'none',
+    bg:'#2bb7d8',
+    tileA:'#8ab93b',
+    waterA:'#2bb7d8',
+    tree:['#2d5b18','#498426'],
+    spark:'#ffe27a'
+  },
+  future:{
+    name:'Future Scenery',
+    desc:'Sci-fi cybernetic platform floating above futuristic towers.',
+    badge:'Future',
+    img:'assets/scenery-future.png',
+    filter:'none',
+    bg:'#dce8f5',
+    tileA:'#7e7894',
+    waterA:'#4dd2ff',
+    tree:['#3c5a78','#6488b0'],
+    spark:'#7ce0ff'
+  },
+  war:{
+    name:'War Arena',
+    desc:'Gladiator colosseum surrounded by golden statues & molten lava.',
+    badge:'War Arena',
+    img:'assets/scenery-war.png',
+    filter:'none',
+    bg:'#3a1608',
+    tileA:'#c2a57a',
+    waterA:'#ff6a1a',
+    tree:['#5a2410','#8c3a16'],
+    spark:'#ffb347'
+  },
+  classic:{
+    name:'Classic Meadow',
+    desc:'Simple green grass meadow, forest & ocean shore.',
+    badge:'Classic',
+    img:null,
+    filter:'none',
+    bg:'#467621',
+    outer:'#497b22',
+    border:'#6c9c30',
+    tileA:'#8ab93b',
+    tileB:'#80ae35',
+    edge:'#5a8927',
+    sand:'#be935a',
+    sandEdge:'#9c7442',
+    waterA:'#1d6889',
+    waterB:'#10405a',
+    foam:'rgba(220,245,255,.35)',
+    path:'#b48a4c',
+    rock:'#6d7072',
+    rockHi:'#8c9094',
+    tree:['#2d5b18','#498426','#68a634'],
+    spark:'#ffe27a'
+  }
+};
+
+let currentScenery=localStorage.getItem('coc_scenery')||'clash10';
+if(!SCENERIES[currentScenery])currentScenery='clash10';
+
+function renderScenery(id){
+  const S=SCENERIES[id]||SCENERIES.classic;
+  const cv=$('#sceneryCanvas'),c=cv.getContext('2d');
+  c.save();
+  c.setTransform(CW/W,0,0,CH/H,0,0);
+  c.clearRect(0,0,W,H);
+
+  // Use GPU-accelerated CSS filter on canvas instead of software c.filter per tree
+  cv.style.filter=id==='shadow'?'hue-rotate(175deg) brightness(0.65) saturate(1.1)':
+                  id==='winter'?'hue-rotate(115deg) brightness(1.18) saturate(0.45)':
+                  id==='autumn'?'hue-rotate(-45deg) saturate(1.4) brightness(0.95)':'none';
+
+  // 1. Deep outer ground using real ground.webp texture if loaded
+  c.fillStyle=S.outer;
+  c.fillRect(0,0,W,H);
+  if(TEX.ground){
+    const pat=c.createPattern(TEX.ground,'repeat');
+    c.save();
+    c.globalAlpha=0.9;
+    c.fillStyle=pat;
+    c.fillRect(0,0,W,H);
+    c.restore();
+    c.fillStyle='rgba(20,50,10,.2)';
+    c.fillRect(0,0,W,H);
+  }
+
+  let seed=1337;
+  const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+
+  const diamond=(rx,ry)=>{
+    c.beginPath();
+    c.moveTo(CX,CY-ry);
+    c.lineTo(CX+rx,CY);
+    c.lineTo(CX,CY+ry);
+    c.lineTo(CX-rx,CY);
+    c.closePath();
+  };
+
+  // 2. Outer grass border diamond (textured)
+  c.save();
+  diamond(RX+120,RY+70);
+  c.clip();
+  c.fillStyle=S.border;
+  c.fillRect(CX-RX-125,CY-RY-75,(RX+125)*2,(RY+75)*2);
+  if(TEX.ground){
+    const pat=c.createPattern(TEX.ground,'repeat');
+    c.globalAlpha=0.82;
+    c.fillStyle=pat;
+    c.fillRect(CX-RX-125,CY-RY-75,(RX+125)*2,(RY+75)*2);
+  }
+  c.restore();
+
+  // 3. Playable isometric checkerboard lawn
+  c.save();
+  diamond(RX,RY);
+  c.clip();
+  c.fillStyle=S.tileA;
+  c.fillRect(CX-RX,CY-RY,RX*2,RY*2);
+  if(TEX.ground){
+    const pat=c.createPattern(TEX.ground,'repeat');
+    c.globalAlpha=0.75;
+    c.fillStyle=pat;
+    c.fillRect(CX-RX,CY-RY,RX*2,RY*2);
+  }
+
+  const N=20;
+  c.globalAlpha=1;
+  c.fillStyle='rgba(255,255,190,.09)';
+  for(let i=0;i<N;i++){
+    for(let j=0;j<N;j++){
+      if((i+j)%2===0)continue;
+      const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N;
+      const pt=(u,v)=>[CX+(u-v)*RX,CY-RY+(u+v)*RY];
+      const p0=pt(u0,v0),p1=pt(u1,v0),p2=pt(u1,v1),p3=pt(u0,v1);
+      c.beginPath();
+      c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);
+      c.closePath();c.fill();
+    }
+  }
+  c.restore();
+
+  diamond(RX,RY);
+  c.lineWidth=6;
+  c.strokeStyle='rgba(0,0,0,.14)';
+  c.stroke();
+
+  // 4. Bottom-left sandy beach & ocean
+  const lx=CX-RX-105,ly=CY,bx=CX,by=CY+RY+62;
+  const dx=bx-lx,dy=by-ly,len=Math.hypot(dx,dy);
+  const nx=-dy/len,ny=dx/len;
+  const ox=nx<0?nx:-nx,oy=ny>0?ny:-ny;
+
+  c.beginPath();
+  c.moveTo(lx-dx*0.9,ly-dy*0.9);
+  c.lineTo(bx+dx*0.9,by+dy*0.9);
+  c.lineTo(bx+dx*0.9+ox*145,by+dy*0.9+oy*145);
+  c.lineTo(lx-dx*0.9+ox*145,ly-dy*0.9+oy*145);
+  c.closePath();
+  const sg=c.createLinearGradient(lx,ly,lx+ox*145,ly+oy*145);
+  sg.addColorStop(0,S.sand);sg.addColorStop(1,S.sandEdge);
+  c.fillStyle=sg;c.fill();
+
+  c.beginPath();
+  c.moveTo(lx-dx*1.1+ox*92,ly-dy*1.1+oy*92);
+  c.lineTo(bx+dx*1.1+ox*92,by+dy*1.1+oy*92);
+  c.lineTo(bx+dx*1.1+ox*2000,by+dy*1.1+oy*2000);
+  c.lineTo(lx-dx*1.1+ox*2000,ly-dy*1.1+oy*2000);
+  c.closePath();
+  const wg=c.createLinearGradient(lx+ox*92,ly+oy*92,lx+ox*760,ly+oy*760);
+  wg.addColorStop(0,S.waterA);wg.addColorStop(1,S.waterB);
+  c.fillStyle=wg;c.fill();
+
+  c.strokeStyle=S.foam;
+  [98,160,245,350].forEach((dist,idx)=>{
+    c.lineWidth=idx===0?5:3;
+    c.beginPath();
+    c.moveTo(lx-dx*1.0+ox*dist,ly-dy*1.0+oy*dist);
+    c.lineTo(bx+dx*1.0+ox*dist,by+dy*1.0+oy*dist);
+    c.stroke();
+  });
+
+  for(let i=0;i<30;i++){
+    const t=-0.3+i*0.052+rnd()*0.02;
+    const rx=lx+dx*t+ox*(18+rnd()*62);
+    const ry=ly+dy*t+oy*(18+rnd()*62);
+    const rad=14+rnd()*24;
+    c.fillStyle='rgba(0,0,0,.24)';
+    c.beginPath();c.ellipse(rx+4,ry+6,rad*1.15,rad*0.75,0,0,Math.PI*2);c.fill();
+    c.fillStyle=S.rock;
+    c.beginPath();c.ellipse(rx,ry,rad*1.1,rad*0.78,rnd()*0.5,0,Math.PI*2);c.fill();
+    c.fillStyle=S.rockHi;
+    c.beginPath();c.ellipse(rx-rad*0.2,ry-rad*0.2,rad*0.5,rad*0.32,0,0,Math.PI*2);c.fill();
+  }
+
+  // 5. Top-left dirt path
+  c.save();
+  c.strokeStyle=S.path;c.lineWidth=30;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();
+  c.moveTo(CX-RX*0.52,CY-RY*0.48-60);
+  c.quadraticCurveTo(CX-RX*0.68,CY-RY*0.38-120,CX-RX*0.88,CY-RY*0.26-155);
+  c.stroke();
+  c.restore();
+
+  // 6. Top-right cliff & waterfall
+  c.save();
+  const wx=CX+RX+240,wy=CY-RY-40;
+  c.fillStyle=S.rock;
+  c.beginPath();c.ellipse(wx,wy,165,110,0.2,0,Math.PI*2);c.fill();
+  c.fillStyle=S.waterA;
+  c.beginPath();c.moveTo(wx-34,wy-170);c.quadraticCurveTo(wx-10,wy,wx-20,wy+160);
+  c.lineTo(wx+46,wy+160);c.quadraticCurveTo(wx+34,wy,wx+20,wy-170);c.closePath();c.fill();
+  c.fillStyle=S.foam;
+  for(let k=0;k<4;k++)c.fillRect(wx-16+k*12,wy-130+k*14,4,230);
+  c.beginPath();c.ellipse(wx+12,wy+165,64,26,0,0,Math.PI*2);c.fill();
+  c.restore();
+
+  // 7. Lush forest using REAL tree.webp & bush.webp sprites (fast ~320 sprites)
+  const trees=[];
+  for(let x=90;x<W-90;x+=125){
+    for(let y=90;y<H-90;y+=108){
+      const px=x+(rnd()-0.5)*56,py=y+(rnd()-0.5)*46;
+      const distNorm=Math.abs(px-CX)/(RX+128)+Math.abs(py-CY)/(RY+76);
+      if(distNorm<1.05)continue;
+      const shoreDist=(px-lx)*ox+(py-ly)*oy;
+      if(shoreDist>-15&&px<CX+240&&py>CY-240)continue;
+      if(Math.hypot(px-(CX-RX*0.72),py-(CY-RY*0.34-110))<105)continue;
+      if(Math.hypot(px-wx,py-wy)<130)continue;
+      trees.push([px,py,96+rnd()*48,rnd()<0.22]);
+    }
+  }
+  trees.sort((a,b)=>a[1]-b[1]);
+
+  if(TEX.tree&&TEX.bush){
+    trees.forEach(([x,y,sz,isBush])=>{
+      const img=isBush?TEX.bush:TEX.tree;
+      const w=isBush?sz*0.85:sz;
+      const h=w*(img.naturalHeight/img.naturalWidth);
+      c.fillStyle='rgba(0,0,0,.22)';
+      c.beginPath();c.ellipse(x,y-4,w*0.42,w*0.18,0,0,Math.PI*2);c.fill();
+      c.drawImage(img,x-w/2,y-h,w,h);
+    });
+  }else{
+    trees.forEach(([x,y,sz])=>{
+      const r=sz*0.42;
+      c.fillStyle=S.tree[0];c.beginPath();c.arc(x,y-r,r,0,Math.PI*2);c.fill();
+      c.fillStyle=S.tree[1];c.beginPath();c.arc(x-r*0.1,y-r*1.12,r*0.75,0,Math.PI*2);c.fill();
+    });
+  }
+  c.restore();
+}
+
+function applyScenery(id){
+  currentScenery=SCENERIES[id]?id:'clash10';
+  localStorage.setItem('coc_scenery',currentScenery);
+  const S=SCENERIES[currentScenery];
+  document.body.style.backgroundColor=S.bg;
+  const imgEl=$('#sceneryImg'),cvEl=$('#sceneryCanvas');
+  if(S.img){
+    imgEl.style.display='block';
+    imgEl.style.filter=S.filter||'none';
+    if(imgEl.getAttribute('src')!==S.img)imgEl.src=S.img;
+    cvEl.style.display='none';
+    meadowProps.forEach(p=>p.style.display='none');
+  }else{
+    imgEl.style.display='none';
+    cvEl.style.display='block';
+    meadowProps.forEach(p=>p.style.display='block');
+    loadClassicTex();
+    renderScenery(currentScenery);
+  }
+  document.querySelectorAll('.sparkle').forEach(el=>{
+    el.style.background='radial-gradient('+S.spark+',transparent)';
+  });
+}
+
+/* ============ BUILDINGS IN IN-GAME DIAMOND FORMATION ============ */
+const LAY={
+  th:[CX,CY-95],
+  cas:[CX-210,CY+24],
+  lab:[CX+210,CY+24],
+  camp:[CX,CY+138],
+  hut:[CX,CY+272]
+};
 const B=[
-  ['th','townhall',340,'ABOUT ME','about','14'],
-  ['lab','lab',230,'PROJECTS','proj','8'],
-  ['cas','castle',190,'CONTACT','contact','5'],
-  ['camp','camp',210,'SKILLS','skills','10'],
-  ['hut','hut',130,'HIRE ME','hire','3']
+  ['th','th18.png',215,'ABOUT ME','about','18'],
+  ['lab','lab.webp',160,'PROJECTS','proj','8'],
+  ['cas','castle.webp',155,'CONTACT','contact','5'],
+  ['camp','camp.webp',195,'SKILLS','skills','10'],
+  ['hut','hut7.png',102,'HIRE ME','hire','7']
 ];
 const els={};
 
 B.forEach(([k,img,w,t,m,lvl])=>{
   const b=document.createElement('button');
   b.className='bld';b.style.width=w+'px';
+  b.style.left=LAY[k][0]+'px';b.style.top=LAY[k][1]+'px';b.style.zIndex=LAY[k][1];
   b.setAttribute('aria-label',t);
   b.innerHTML='<span class="lvl-badge">'+lvl+'</span>'+
-    '<img src="assets/'+img+'.webp" alt="">'+
+    '<img src="assets/'+img+'" alt="">'+
     '<span class="plq">'+t+'</span>'+
     (k=='th'?'<span class="hint">👆 Tap me!</span>':'');
-  b.onclick=()=>{blip(k=='th'?520:380);open(m)};
+  b.onclick=()=>{if(dragMoved)return;blip(k=='th'?520:380);open(m)};
   st.append(b);els[k]=b;
 });
 
-/* Decoration */
-const decor=[];
-function fit(){
-  land=innerWidth>=innerHeight*.9;W=land?1280:720;H=land?720:1100;
-  st.style.width=W+'px';st.style.height=H+'px';
-  const s=Math.min(innerWidth/W,innerHeight/H)*(land?1:1.02);
-  st.style.transform='translate(-50%,-50%) scale('+Math.max(s,.3)+')';
-  const L=LAY[land?'l':'p'];
-  B.forEach(([k])=>{const e=els[k];e.style.left=L[k][0]+'px';e.style.top=L[k][1]+'px';e.style.zIndex=L[k][1]});
-  decor.forEach(d=>{d.style.left=d._p[land?0:2]+'px';d.style.top=d._p[land?1:3]+'px';d.style.zIndex=parseInt(d.style.top)});
-}
-
-[['tree',70,330,70,200,70],['tree',1190,360,650,160,80],['tree',60,640,60,620,76],
- ['bush',1200,640,660,640,70],['tree',470,330,40,560,64],['bush',820,350,330,700,56],
- ['tree',1230,520,670,500,70],['bush',480,670,110,1040,60],
- /* Extra decorations for a richer village */
- ['bush',160,500,120,440,50],['tree',900,330,500,200,66],['bush',700,670,400,1000,54]
-].forEach(([n,x,y,x2,y2,w])=>{
+/* Inner village bushes only shown on Classic Meadow */
+const meadowProps=[];
+[['bush',CX-580,CY,52],['bush',CX+580,CY,52],
+ ['bush',CX-220,CY-360,48],['bush',CX+220,CY-360,48],
+ ['bush',CX,CY+440,54]
+].forEach(([n,x,y,w])=>{
   const i=document.createElement('img');i.src='assets/'+n+'.webp';
-  i.className='sp';i.style.width=w+'px';i._p=[x,y,x2,y2];i.alt='';
-  i.style.pointerEvents='none';decor.push(i);st.append(i);
+  i.className='sp';i.style.width=w+'px';i.style.left=x+'px';i.style.top=y+'px';
+  i.style.zIndex=y;i.alt='';i.style.pointerEvents='none';meadowProps.push(i);st.append(i);
 });
 
-/* ============ TROOPS ============ */
-const CF={barbarian:{k:1.9,f:1,v:42},archer:{k:2,f:1,v:50},wizard:{k:1.9,f:-1,v:40},goblin:{k:1.9,f:1,v:70}};
+/* ============ CAMERA (ZOOM & PAN) ============ */
+const MAX_Z=1.85;
+function minZoom(){return Math.max(0.5,innerWidth/W,innerHeight/H)}
+function defaultZoom(){return Math.max(minZoom(),Math.min(1.15,Math.min(innerWidth/1150,innerHeight/760)))}
+const cam={x:CX,y:CY+20,zoom:defaultZoom(),tx:CX,ty:CY+20,tzoom:defaultZoom()};
+
+function clampCam(){
+  const mz=minZoom();
+  cam.tzoom=Math.max(mz,Math.min(MAX_Z,cam.tzoom));
+  const halfW=(innerWidth/2)/cam.tzoom,halfH=(innerHeight/2)/cam.tzoom;
+  const minX=Math.min(CX,halfW),maxX=Math.max(CX,W-halfW);
+  const minY=Math.min(CY,halfH),maxY=Math.max(CY,H-halfH);
+  cam.tx=Math.max(minX,Math.min(maxX,cam.tx));
+  cam.ty=Math.max(minY,Math.min(maxY,cam.ty));
+}
+
+function updateCamUI(){
+  const pct=Math.round(cam.tzoom*100);
+  const lbl=$('#zoomLbl');if(lbl)lbl.textContent=pct+'%';
+}
+
+function zoomBy(factor,cx=innerWidth/2,cy=innerHeight/2){
+  const prev=cam.tzoom,mz=minZoom();
+  const next=Math.max(mz,Math.min(MAX_Z,prev*factor));
+  if(next===prev)return;
+  const wx=cam.tx+(cx-innerWidth/2)/prev;
+  const wy=cam.ty+(cy-innerHeight/2)/prev;
+  cam.tzoom=next;
+  cam.tx=wx-(cx-innerWidth/2)/next;
+  cam.ty=wy-(cy-innerHeight/2)/next;
+  clampCam();updateCamUI();
+}
+
+function resetCam(){
+  cam.tx=CX;cam.ty=CY+20;cam.tzoom=defaultZoom();
+  clampCam();updateCamUI();
+}
+
+$('#zIn').onclick=()=>{blip(620);zoomBy(1.25)};
+$('#zOut').onclick=()=>{blip(480);zoomBy(0.8)};
+$('#zRst').onclick=()=>{blip(560);resetCam()};
+
+/* Mouse wheel zoom */
+addEventListener('wheel',ev=>{
+  if($('#mod.on')||$('#gate'))return;
+  ev.preventDefault();
+  const factor=ev.deltaY<0?1.14:0.88;
+  zoomBy(factor,ev.clientX,ev.clientY);
+},{passive:false});
+
+/* Pointer drag & pinch-to-zoom */
+let dragging=false,dragMoved=false,dragSX=0,dragSY=0,camSX=0,camSY=0;
+const pointers=new Map();
+let pinchDist=0,pinchZoom=1;
+
+document.body.addEventListener('pointerdown',ev=>{
+  if(ev.target.closest('#hud,#mod,#gate'))return;
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if(pointers.size===1){
+    dragging=true;dragMoved=false;
+    dragSX=ev.clientX;dragSY=ev.clientY;
+    camSX=cam.tx;camSY=cam.ty;
+    document.body.classList.add('dragging');
+  }else if(pointers.size===2){
+    dragging=false;
+    const pts=[...pointers.values()];
+    pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    pinchZoom=cam.tzoom;
+  }
+});
+
+addEventListener('pointermove',ev=>{
+  if(!pointers.has(ev.pointerId))return;
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if(pointers.size===2){
+    const pts=[...pointers.values()];
+    const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    if(pinchDist>0){
+      const mx=(pts[0].x+pts[1].x)/2,my=(pts[0].y+pts[1].y)/2;
+      const target=Math.max(minZoom(),Math.min(MAX_Z,pinchZoom*(d/pinchDist)));
+      zoomBy(target/cam.tzoom,mx,my);
+      dragMoved=true;
+    }
+    return;
+  }
+  if(!dragging)return;
+  const dx=ev.clientX-dragSX,dy=ev.clientY-dragSY;
+  if(Math.hypot(dx,dy)>6)dragMoved=true;
+  if(dragMoved){
+    cam.tx=camSX-dx/cam.zoom;
+    cam.ty=camSY-dy/cam.zoom;
+    clampCam();
+  }
+});
+
+function endPointer(ev){
+  pointers.delete(ev.pointerId);
+  if(pointers.size<2)pinchDist=0;
+  if(pointers.size===0){
+    dragging=false;
+    document.body.classList.remove('dragging');
+    setTimeout(()=>{dragMoved=false},40);
+  }
+}
+addEventListener('pointerup',endPointer);
+addEventListener('pointercancel',endPointer);
+
+applyScenery(currentScenery);
+updateCamUI();
+addEventListener('resize',()=>{clampCam();updateCamUI()});
+
+/* ============ BUILDING COLLISION FOOTPRINTS ============ */
+const OBSTACLES=[
+  {x:LAY.th[0],y:LAY.th[1]-45,rx:108,ry:66},
+  {x:LAY.cas[0],y:LAY.cas[1]-34,rx:82,ry:52},
+  {x:LAY.lab[0],y:LAY.lab[1]-34,rx:86,ry:54},
+  {x:LAY.camp[0],y:LAY.camp[1]-38,rx:98,ry:58},
+  {x:LAY.hut[0],y:LAY.hut[1]-24,rx:58,ry:38}
+];
+
+function hitsBuilding(x,y){
+  for(let i=0;i<OBSTACLES.length;i++){
+    const o=OBSTACLES[i];
+    const dx=(x-o.x)/o.rx,dy=(y-o.y)/o.ry;
+    if(dx*dx+dy*dy<1)return o;
+  }
+  return null;
+}
+
+function stepAround(u,tx,ty,dist){
+  let dx=tx-u.x,dy=ty-u.y,d=Math.hypot(dx,dy);
+  if(d<0.001)return;
+  let vx=dx/d,vy=dy/d;
+  let nx=u.x+vx*dist,ny=u.y+vy*dist;
+  const hit=hitsBuilding(nx,ny);
+  if(hit){
+    // Slide tangentially around the building footprint
+    const ex=(nx-hit.x)/hit.rx,ey=(ny-hit.y)/hit.ry;
+    const elen=Math.hypot(ex,ey)||1;
+    const rx=ex/elen,ry=ey/elen;
+    // Choose tangent direction aligned with desired velocity
+    const t1x=-ry,t1y=rx;
+    const dot=t1x*vx+t1y*vy;
+    const sign=dot>=0?1:-1;
+    nx=u.x+(t1x*sign+rx*0.35)*dist;
+    ny=u.y+(t1y*sign+ry*0.35)*dist;
+    // If still inside, push gently outward
+    const h2=hitsBuilding(nx,ny);
+    if(h2){
+      const px=(nx-h2.x)/h2.rx,py=(ny-h2.y)/h2.ry,pl=Math.hypot(px,py)||1;
+      nx=h2.x+(px/pl)*(h2.rx+2);
+      ny=h2.y+(py/pl)*(h2.ry+2);
+    }
+  }
+  u.x=nx;u.y=ny;
+}
+
+/* ============ TROOPS (MORE BARBARIANS + ARCHERS + WIZARDS + GOBLINS) ============ */
+const CF={barbarian:{k:0.72,f:1,v:44},archer:{k:0.75,f:1,v:50},wizard:{k:0.72,f:-1,v:40},goblin:{k:0.72,f:1,v:70}};
 const T=[];
-['barbarian','barbarian','archer','archer','wizard','goblin','goblin','archer','barbarian','wizard'].forEach((n,i)=>{
+['barbarian','barbarian','barbarian','barbarian','barbarian','archer','archer','wizard','goblin','goblin','archer','wizard'].forEach((n)=>{
   const S=SPR[n],c=CF[n],e=document.createElement('div');e.className='tp';
   const ew=S.w*c.k,eh=S.h*c.k;
   e.style.cssText+='width:'+ew+'px;height:'+eh+'px;background-image:url(assets/'+n+'.png);background-size:'+ew*S.n[0]+'px '+eh*3+'px';
-  st.append(e);T.push({e,n,S,c,ew,eh,x:R(100,600),y:R(420,640),tx:0,ty:0,fr:0,t:0,w:R(0,2),d:1,fl:1});
+  let sx,sy,tr=0;
+  do{sx=R(CX-480,CX+480);sy=R(CY-280,CY+320);tr++}while((!inDiamond(sx,sy)||hitsBuilding(sx,sy))&&tr<30);
+  st.append(e);T.push({e,n,S,c,ew,eh,x:sx,y:sy,tx:0,ty:0,fr:0,t:0,w:R(0,2),d:1,fl:1});
 });
 
-function bounds(){return land?[70,W-70,400,H-40]:[50,W-50,420,H-40]}
-function pick(o){const b=bounds();o.tx=R(b[0],b[1]);o.ty=R(b[2],b[3]);o.w=0}
+/* ============ BUILDERS (1 WANDERING + 1 REPAIRING BUILDINGS) ============ */
+const BLDRS=[];
+function spawnBuilder(mode){
+  const e=document.createElement('div');
+  e.className='bldr';
+  e.innerHTML='<img src="assets/builder-sprite.png" alt="">'+
+    (mode==='repair'?
+      '<svg class="bldr-hammer" viewBox="0 0 32 32" aria-hidden="true"><rect x="13" y="12" width="5" height="18" rx="2" fill="#8b5a2b" stroke="#2a1708" stroke-width="2"/><rect x="6" y="4" width="20" height="10" rx="3" fill="#cfd6de" stroke="#2a1708" stroke-width="2"/></svg>'+
+      '<svg class="bldr-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#ffd34d"/></svg>':'');
+  st.append(e);
+  const start=mode==='repair'?[LAY.th[0]-115,LAY.th[1]-20]:[CX+220,CY+220];
+  return {e,mode,x:start[0],y:start[1],tx:start[0],ty:start[1],w:0,fl:1,v:mode==='repair'?62:56,bIdx:0,repairT:0};
+}
+const bTargets=['th','cas','lab','camp','hut'];
+const bOffsets={th:114,cas:88,lab:92,camp:104,hut:64};
+BLDRS.push(spawnBuilder('wander'));
+BLDRS.push(spawnBuilder('repair'));
 
-let last=performance.now();
+function pickBuilderTarget(b){
+  if(b.mode==='wander'){
+    let x,y,tries=0;
+    do{x=R(CX-RX*0.7,CX+RX*0.7);y=R(CY-RY*0.7,CY+RY*0.7);tries++}while((!inDiamond(x,y)||hitsBuilding(x,y))&&tries<30);
+    b.tx=x;b.ty=y;b.w=0;
+  }else{
+    b.bIdx=(b.bIdx+1)%bTargets.length;
+    const key=bTargets[b.bIdx],p=LAY[key],off=bOffsets[key]||80;
+    b.tx=p[0]+(b.bIdx%2===0?-off:off);
+    b.ty=p[1]-18;
+    b.repairT=0;
+  }
+}
+
+function inDiamond(x,y){return Math.abs(x-CX)/(RX*0.86)+Math.abs(y-CY)/(RY*0.86)<=1}
+function pick(o){
+  let x,y,tries=0;
+  do{x=R(CX-RX*0.75,CX+RX*0.75);y=R(CY-RY*0.75,CY+RY*0.75);tries++}while((!inDiamond(x,y)||hitsBuilding(x,y))&&tries<30);
+  o.tx=x;o.ty=y;o.w=0;
+}
+
+let last=performance.now(),lastTf='';
 function loop(t){
   const dt=Math.min((t-last)/1000,.05);last=t;
+  // Smooth camera interpolation (only update DOM when moving)
+  if(Math.abs(cam.tx-cam.x)>0.05||Math.abs(cam.ty-cam.y)>0.05||Math.abs(cam.tzoom-cam.zoom)>0.0005){
+    cam.x+=(cam.tx-cam.x)*0.22;
+    cam.y+=(cam.ty-cam.y)*0.22;
+    cam.zoom+=(cam.tzoom-cam.zoom)*0.22;
+  }else{
+    cam.x=cam.tx;cam.y=cam.ty;cam.zoom=cam.tzoom;
+  }
+  const tf='translate(-50%,-50%) scale('+cam.zoom.toFixed(4)+') translate('+(W/2-cam.x).toFixed(1)+'px,'+(H/2-cam.y).toFixed(1)+'px)';
+  if(tf!==lastTf){st.style.transform=tf;lastTf=tf}
+
   T.forEach(o=>{
     if(o.w>0){o.w-=dt;o.fr=0}
     else{
       const dx=o.tx-o.x,dy=o.ty-o.y,d=Math.hypot(dx,dy);
       if(d<6){o.w=R(1,3.5);pick(o);o.w=R(1,3.5);o.fr=0}
       else{
-        const v=o.c.v*(o.run?2:1)*dt;o.x+=dx/d*v;o.y+=dy/d*v;
+        const v=o.c.v*(o.run?2:1)*dt;
+        const ox=o.x,oy=o.y;
+        stepAround(o,o.tx,o.ty,v);
+        const mx=o.x-ox,my=o.y-oy;
         o.t+=dt*(o.run?14:9);o.fr=Math.floor(o.t)%o.S.n[o.d];
-        if(Math.abs(dy)>Math.abs(dx)*1.7){o.d=dy<0?0:2;o.fl=1}
-        else{o.d=1;o.fl=(dx>0?1:-1)*o.c.f}
+        if(Math.abs(my)>Math.abs(mx)*1.7){o.d=my<0?0:2;o.fl=1}
+        else{o.d=1;o.fl=(mx>0?1:-1)*o.c.f}
       }
     }
     o.e.style.left=o.x+'px';o.e.style.top=o.y+'px';o.e.style.zIndex=Math.floor(o.y);
     o.e.style.backgroundPosition='-'+o.fr*o.ew+'px -'+o.d*o.eh+'px';
     o.e.style.transform='translate(-50%,-100%) scaleX('+o.fl+')';
   });
+
+  // Update Builders (wandering & repairing buildings)
+  BLDRS.forEach(b=>{
+    if(b.mode==='repair'&&b.repairT>0){
+      b.repairT-=dt;
+      b.e.className='bldr hammer';
+      const bp=LAY[bTargets[b.bIdx]];
+      b.fl=bp[0]>=b.x?1:-1;
+      if(b.repairT<=0)pickBuilderTarget(b);
+    }else if(b.w>0){
+      b.w-=dt;
+      b.e.className='bldr';
+    }else{
+      const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
+      if(d<8){
+        if(b.mode==='repair'){
+          b.repairT=4.5;
+          b.e.className='bldr hammer';
+        }else{
+          b.w=R(0.5,1.4);
+          pickBuilderTarget(b);
+        }
+      }else{
+        b.e.className='bldr walk';
+        const v=b.v*dt,ox=b.x;
+        stepAround(b,b.tx,b.ty,v);
+        b.fl=(b.x-ox)>=0?1:-1;
+      }
+    }
+    b.e.style.left=b.x+'px';b.e.style.top=b.y+'px';b.e.style.zIndex=Math.floor(b.y);
+    b.e.style.transform='translate(-50%,-100%) scaleX('+b.fl+')';
+  });
+
   requestAnimationFrame(loop);
 }
 T.forEach(o=>{pick(o);o.w=R(0,2)});
-fit();addEventListener('resize',fit);requestAnimationFrame(loop);
+BLDRS.forEach(b=>pickBuilderTarget(b));
+requestAnimationFrame(loop);
 
 /* Click-to-deploy troops */
 document.body.addEventListener('click',ev=>{
-  if(ev.target.closest('button,a,#mod,#gate'))return;
-  const r=st.getBoundingClientRect(),s=r.width/W,
-    x=(ev.clientX-r.left)/s,y=(ev.clientY-r.top)/s;
-  if(y<380&&land)return;
+  if(dragMoved||ev.target.closest('button,a,#mod,#gate,#hud'))return;
+  if(!T.length)return;
+  const x=cam.x+(ev.clientX-innerWidth/2)/cam.zoom;
+  const y=cam.y+(ev.clientY-innerHeight/2)/cam.zoom;
+  if(!inDiamond(x,y))return;
   let n=null,m=1e9;
   T.forEach(o=>{const d=Math.hypot(o.x-x,o.y-y);if(d<m){m=d;n=o}});
-  n.tx=x;n.ty=Math.max(y,bounds()[2]);n.w=0;n.run=1;
+  if(!n)return;
+  n.tx=x;n.ty=y;n.w=0;n.run=(n.run||0)+1;
   const g=document.createElement('div');g.className='ring';
-  g.style.cssText='left:'+x+'px;top:'+n.ty+'px';
-  st.append(g);setTimeout(()=>{g.remove();n.run=0},900);blip(700);
+  g.style.cssText='left:'+x+'px;top:'+y+'px';
+  st.append(g);setTimeout(()=>{g.remove();n.run=Math.max(0,(n.run||1)-1)},900);blip(700);
 });
 
 /* ============ AUDIO ============ */
@@ -683,115 +1418,281 @@ function blip(f){
   }catch(e){}
 }
 
+let started=false;
 $('#go').onclick=()=>{
-  $('#gate').style.opacity=0;
-  setTimeout(()=>$('#gate').remove(),600);
+  started=true;
+  const g=$('#gate');
+  if(g){
+    g.classList.add('parting');
+    setTimeout(()=>g.remove(),920);
+  }
   it.play().catch(()=>{});
-  setTimeout(()=>{if(!mute)th.play().catch(()=>{})},2600);
+  setTimeout(()=>{if(!mute&&!document.hidden)th.play().catch(()=>{})},2600);
 };
 $('#snd').onclick=()=>{
   mute=!mute;th.muted=it.muted=mute;
   $('#snd').classList.toggle('off',mute);
-  if(!mute)th.play().catch(()=>{});
+  if(!mute&&started)th.play().catch(()=>{});
 };
+document.addEventListener('visibilitychange',()=>{
+  if(!started||mute)return;
+  if(document.hidden){th.pause();it.pause()}
+  else{th.play().catch(()=>{})}
+});
 
-/* ============ CONTENT ============ */
+/* ============ VILLAGES DATA (DHRUV + FRIEND) ============ */
 const E=(s,a)=>'<div class="tg">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';
 
-const CERT=[
-  ['⭐','Saylor University','CS205: Building with Artificial Intelligence','https://learn.saylor.org/admin/tool/certificate/index.php?code=1537686199DP'],
-  ['⭐','Saylor University','ENGL210: Technical Writing','https://learn.saylor.org/admin/tool/certificate/index.php?code=6475734469DP'],
-  ['⭐','Cisco Networking Academy','Python Essentials 2','https://www.credly.com/earner/earned/badge/31d09427-4cf4-47cf-b003-9a4423fa06ec'],
-  ['⭐','GDG-OC UVPCE','Google Cloud Study Jams 2025','https://verification.givemycertificate.com/v/50fa77fb-331f-461e-8b92-b81154c06831'],
-  ['🏅','IBM Skills Build','Generative AI: From Prompt to Production',''],
-  ['🏅','Skill India','Junior Software Engineer','']
-];
+const VILLAGES={
+  dhruv:{
+    id:'dhruv',
+    name:'DHRUV PATEL',
+    short:'D..P',
+    tag:'#LVC8U8R09 • TH 18',
+    xp:'21',
+    league:'TITAN II • 4,400',
+    subtitle:'AI Builder • Automation • Python',
+    scenery:'clash10',
+    email:'dppatel3125@gmail.com',
+    cv:'Dhruv_CV.pdf',
+    github:'https://github.com/dhruvpatel0777',
+    linkedin:'https://www.linkedin.com/in/dhruv-patel-69a858336/',
+    aboutHtml:'<p>B.Tech Information Technology student with hands-on experience in AI and automation. I like understanding business requirements, explaining technical solutions clearly, and building products that solve real customer problems.</p>'+
+      '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.25 / 10</span><span>🚀 3 projects shipped</span><span>🌐 English • Hindi • Gujarati</span></div>'+
+      '<p style="margin-top:14px"><a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 DOWNLOAD CV</a></p>',
+    eduHtml:'<div class="card"><h3>🎓 B.Tech in Information Technology</h3>'+
+      '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana. Expected June 2027. CGPA 7.25/10.</p>'+
+      E(0,['Python','DSA','DBMS','Operating Systems','OOP','Software Engineering','Computer Networks','AI','Machine Learning'])+
+      '</div>',
+    cert:[
+      ['⭐','Saylor University','CS205: Building with Artificial Intelligence','https://learn.saylor.org/admin/tool/certificate/index.php?code=1537686199DP'],
+      ['⭐','Saylor University','ENGL210: Technical Writing','https://learn.saylor.org/admin/tool/certificate/index.php?code=6475734469DP'],
+      ['⭐','Cisco Networking Academy','Python Essentials 2','https://www.credly.com/earner/earned/badge/31d09427-4cf4-47cf-b003-9a4423fa06ec'],
+      ['⭐','GDG-OC UVPCE','Google Cloud Study Jams 2025','https://verification.givemycertificate.com/v/50fa77fb-331f-461e-8b92-b81154c06831'],
+      ['🏅','IBM Skills Build','Generative AI: From Prompt to Production',''],
+      ['🏅','Skill India','Junior Software Engineer','']
+    ],
+    projects:[
+      {n:'CampusMate AI',d:'June 2025',s:'Academic project',img:'lab',c:'#2a62c9',
+       t:['Python','LlamaIndex','Vector Search','LLM APIs','RAG'],
+       b:['Campus assistant that turns scattered PDFs, portals and notices into one question-answering system.',
+          'RAG workflow designed around real student pain points, giving accurate, context-aware answers to academic and admin queries.',
+          'Scalable design: new departments and data sources plug in with minimal changes.']},
+      {n:'Blog to LinkedIn Pipeline',d:'May 2026',s:'Automated content pipeline',img:'hut',c:'#4a9a1a',
+       t:['n8n','REST APIs','Webhooks','Gemini API'],
+       b:['n8n workflow that turns article URLs or topics into blogs written in my own style.',
+          'Email approval step before anything is published to Blogger.',
+          'Generates a matching LinkedIn post from the live blog URL, fully automated end to end.']},
+      {n:'BurnerTools',d:'July 2026',s:'Developer utility platform',img:'castle',c:'#c4331d',
+       t:['Next.js','Tailwind CSS','Vercel','Prompt Engineering'],
+       link:'https://burnertools.com',
+       b:['Live platform (burnertools.com) with real-time developer formatters and secure local AES encryption.',
+          'Built fast by directing AI agents with prompt engineering to produce responsive Next.js components.',
+          'Deployed on Vercel with custom DNS, live analytics and technical SEO (sitemaps, metadata).']}
+    ],
+    skills:[
+      ['PY','Languages',['Python','JavaScript','SQL','Java'],90],
+      ['AI','AI &amp; LLM',['Gemini &amp; ChatGPT APIs','RAG Pipelines','Prompt Engineering','Vector Embeddings'],85],
+      ['⚡','Automation',['n8n','REST API','Webhooks','Data Pipelines'],80],
+      ['DB','Databases',['MongoDB','Pinecone','SQLite'],75],
+      ['GIT','Dev Tools',['Git / GitHub','Vercel','CI/CD Fundamentals'],78],
+      ['📊','Business',['Business Analysis','Market Research','Technical Documentation','Problem Solving'],82]
+    ],
+    hire:{
+      sub:'Final-year B.Tech IT student ready to join your clan!',
+      headline:'Looking for internships and entry-level roles',
+      bio:'I am a final-year B.Tech IT student looking for a team where I can mix technical work with real business problems: AI features, automation and product thinking. Based in Mehsana, Gujarat.',
+      cards:[
+        ['🤖 Build AI Assistants','RAG pipelines and LLM apps that make scattered information easy to search.'],
+        ['⚡ Automate Workflows','n8n, webhooks and APIs that remove repetitive manual steps.'],
+        ['📊 Bridge Business & Tech','Requirement analysis, market research and clear technical documentation.']
+      ]
+    }
+  },
+  friend:{
+    id:'friend',
+    name:'VED PATEL',
+    short:'VED',
+    tag:'#VED5258 • TH 18',
+    xp:'21',
+    league:'TITAN II • 4,450',
+    subtitle:'DevOps • Linux & Docker • Cybersecurity',
+    scenery:'future',
+    email:'patelved5258@gmail.com',
+    cv:'mailto:patelved5258@gmail.com?subject=Requesting%20Ved%20Patel%20CV',
+    github:'https://github.com/patelved546513546',
+    linkedin:'https://www.linkedin.com/in/vedpatel5258',
+    aboutHtml:'<p>Motivated Computer Engineering student with hands-on experience in Linux environments, Open edX platform administration, Docker-based workflows, and system configuration. Focused on DevOps, system reliability, and cybersecurity.</p>'+
+      '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.26 / 10</span><span>💼 3 Internships</span><span>🌐 English • Hindi • Gujarati</span></div>'+
+      '<p style="margin-top:14px"><a class="btn gd" href="mailto:patelved5258@gmail.com?subject=Requesting%20Ved%20Patel%20CV">📧 REQUEST CV</a></p>',
+    eduHtml:'<div class="card"><h3>🎓 B.Tech in Computer Engineering</h3>'+
+      '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana (2023 – Present). CGPA: 7.26.</p>'+
+      E(0,['Linux Administration','Docker','Bash Scripting','Networking','Python','SQL & MongoDB','Cybersecurity','Cloud Computing'])+
+      '</div>',
+    cert:[
+      ['💼','Ganpat University — IT Dept (Feb–May 2026)','Open edX LMS Administrator & Frontend Developer Intern',''],
+      ['💼','Vodafone Idea VOIS (Sep–Oct 2025)','Conversational Data Analysis with LLMs — Virtual Intern',''],
+      ['💼','IBM SkillsBuild (Sep–Oct 2025)','Artificial Intelligence & Cloud Technology Intern',''],
+      ['⭐','Google','Google Cloud Cybersecurity Certificate',''],
+      ['⭐','Cisco','Introduction to Cybersecurity','']
+    ],
+    projects:[
+      {n:'Open edX Ulmo & MFEs',d:'Feb–May 2026',s:'Ganpat University — IT Dept',img:'castle',c:'#2a62c9',
+       t:['Open edX','Linux','Python','Micro-Frontends','SMTP'],
+       b:['Participated in Open edX migration and configuration tasks for the Ulmo release.',
+          'Customized LMS frontend, themes, navigation, and Micro-Frontends (MFEs).',
+          'Automated student onboarding & enrollment with Python scripts and configured SMTP & system services.']},
+      {n:'Linux & Docker Practice Lab',d:'Personal Project',s:'DevOps & Infrastructure',img:'lab',c:'#4a9a1a',
+       t:['Linux','Docker','Service Management','Bash'],
+       b:['Built Linux-based environments and Docker containers for hands-on infrastructure workflows.',
+          'Practiced service management, configuration updates, and system troubleshooting.']},
+      {n:'Cybersecurity Testing Lab',d:'Personal Project',s:'Security & Vulnerability Analysis',img:'hut',c:'#c4331d',
+       t:['Kali Linux','Metasploitable2','Vulnerability Analysis'],
+       b:['Built an isolated security testing lab using Kali Linux and Metasploitable2.',
+          'Performed enumeration, vulnerability analysis, and Linux system exploration.']}
+    ],
+    skills:[
+      ['🐳','Systems &amp; DevOps',['Docker & Container Mgmt','Linux Administration','Bash Scripting','Networking Fundamentals'],90],
+      ['🛡️','Security',['Cybersecurity Tools','Kali Linux','Metasploit'],82],
+      ['PY','Code &amp; DB',['Python Automation','SQL & MongoDB','HTML / CSS / JS','Node.js'],84],
+      ['GIT','Dev Tools',['Git / GitHub','Open edX & MFEs','MS Office'],85],
+      ['🤝','Soft Skills',['Problem Solving','Adaptability','Communication','Team Collaboration'],88]
+    ],
+    hire:{
+      sub:'Computer Engineering student ready for DevOps, Linux & Security roles!',
+      headline:'Open to DevOps, Cloud & Cybersecurity internships',
+      bio:'Based in Mehsana, Gujarat (+91-7383544236). Hands-on experience in Linux, Docker, Open edX administration, and AI/Cloud workflows.',
+      cards:[
+        ['🐳 Linux &amp; Docker','Containerized workflows, service management, and Bash automation.'],
+        ['🛡️ Cybersecurity','Kali Linux, Metasploitable2, enumeration &amp; vulnerability analysis.'],
+        ['⚙️ Platform Ops','Open edX Ulmo migration, MFEs, Python onboarding scripts &amp; SMTP.']
+      ]
+    }
+  }
+};
 
-const PJ=[
-  {n:'CampusMate AI',d:'June 2025',s:'Academic project',img:'lab',c:'#2a62c9',
-   t:['Python','LlamaIndex','Vector Search','LLM APIs','RAG'],
-   b:['Campus assistant that turns scattered PDFs, portals and notices into one question-answering system.',
-      'RAG workflow designed around real student pain points, giving accurate, context-aware answers to academic and admin queries.',
-      'Scalable design: new departments and data sources plug in with minimal changes.']},
-  {n:'Blog to LinkedIn Pipeline',d:'May 2026',s:'Automated content pipeline',img:'hut',c:'#4a9a1a',
-   t:['n8n','REST APIs','Webhooks','Gemini API'],
-   b:['n8n workflow that turns article URLs or topics into blogs written in my own style.',
-      'Email approval step before anything is published to Blogger.',
-      'Generates a matching LinkedIn post from the live blog URL, fully automated end to end.']},
-  {n:'BurnerTools',d:'July 2026',s:'Developer utility platform',img:'castle',c:'#c4331d',
-   t:['Next.js','Tailwind CSS','Vercel','Prompt Engineering'],
-   link:'https://burnertools.com',
-   b:['Live platform (burnertools.com) with real-time developer formatters and secure local AES encryption.',
-      'Built fast by directing AI agents with prompt engineering to produce responsive Next.js components.',
-      'Deployed on Vercel with custom DNS, live analytics and technical SEO (sitemaps, metadata).']}
-];
+let currentVillage=new URLSearchParams(location.search).get('village')==='friend'?'friend':'dhruv';
+const curV=()=>VILLAGES[currentVillage];
 
-const SK=[
-  ['PY','Languages',['Python','JavaScript','SQL','Java'],90],
-  ['AI','AI &amp; LLM',['Gemini &amp; ChatGPT APIs','RAG Pipelines','Prompt Engineering','Vector Embeddings'],85],
-  ['⚡','Automation',['n8n','REST API','Webhooks','Data Pipelines'],80],
-  ['DB','Databases',['MongoDB','Pinecone','SQLite'],75],
-  ['GIT','Dev Tools',['Git / GitHub','Vercel','CI/CD Fundamentals'],78],
-  ['📊','Business',['Business Analysis','Market Research','Technical Documentation','Problem Solving'],82]
-];
+function applyVillage(id,useDefaultScenery=true){
+  currentVillage=VILLAGES[id]?id:'dhruv';
+  const d=curV();
+  $('#title h1').textContent=d.name;
+  $('#title p').textContent=d.subtitle;
+  $('#pc .xp-star b').textContent=d.xp;
+  $('#pc .pc-info span').textContent=d.short;
+  $('#pc .pc-info small').textContent=d.tag;
+  $('#pc .pc-trophy b').textContent=d.league;
+  $('#cvLink').href=d.cv;
+  $('#ghLink').href=d.github;
+  $('#liLink').href=d.linkedin;
+  const vb=$('#visitBtn'),vl=$('#visitLbl');
+  if(currentVillage==='friend'){
+    vb.classList.add('home');
+    vl.textContent='DHRUV PATEL';
+  }else{
+    vb.classList.remove('home');
+    vl.textContent='VED PATEL';
+  }
+  if(useDefaultScenery)applyScenery(d.scenery);
+  try{
+    const u=new URL(location.href);
+    if(currentVillage==='friend')u.searchParams.set('village','friend');
+    else u.searchParams.delete('village');
+    history.replaceState(null,'',u);
+  }catch(e){}
+}
+
+let switchingVillage=false;
+function visitVillage(nextId){
+  if(switchingVillage)return;
+  switchingVillage=true;
+  close();
+  const ov=$('#cloudTransition'),vid=$('#cloudTransVid'),lbl=$('#cloudTransLbl');
+  const target=VILLAGES[nextId]||VILLAGES.dhruv;
+  lbl.textContent=nextId==='friend'?'Visiting Ved Patel\'s Village...':'Returning to Dhruv\'s Village...';
+  ov.classList.add('on');
+  vid.currentTime=0;
+  vid.play().catch(()=>{});
+  blip(580);
+  setTimeout(()=>{
+    applyVillage(nextId,true);
+    resetCam();
+  },460);
+  setTimeout(()=>{
+    ov.classList.remove('on');
+    setTimeout(()=>{vid.pause();switchingVillage=false},460);
+  },1100);
+}
+
+$('#visitBtn').onclick=()=>{visitVillage(currentVillage==='dhruv'?'friend':'dhruv')};
+applyVillage(currentVillage,false);
 
 const V={
-  about:()=>['⚔️ About Me',
+  about:()=>['⚔️ About '+curV().short,
     '<div class="ab"><div class="por"><img src="assets/king.webp" alt=""><img src="assets/queen.webp" alt=""></div>'+
     '<div><div class="tabs" id="tb"></div><div id="tc"></div></div></div>'],
   proj:()=>['🏗️ Projects','<div id="pv"></div><div class="nv"><button id="pp" aria-label="Previous">&lt;</button><span id="dts"></span><button id="pn" aria-label="Next">&gt;</button></div>'],
-  skills:()=>['⚡ Skills','<div class="g2">'+SK.map(s=>
+  skills:()=>['⚡ Skills','<div class="g2">'+curV().skills.map(s=>
     '<div class="card"><span class="ic">'+s[0]+'</span><h3>'+s[1]+'</h3>'+E(0,s[2])+
     '<div class="skill-bar"><div class="skill-fill" style="width:'+s[3]+'%"></div></div>'+
     '</div>').join('')+'</div>'],
-  hire:()=>['🏆 Hire Me',
+  hire:()=>{const h=curV().hire,d=curV();return['🏆 Hire Me',
     '<div class="upgrade-banner"><h3 class="st">⚡ AVAILABLE FOR HIRE ⚡</h3>'+
-    '<p>Final-year B.Tech IT student ready to join your clan!</p></div>'+
-    '<div class="card" style="margin-bottom:14px"><h3>Looking for internships and entry-level roles</h3>'+
-    '<p>I am a final-year B.Tech IT student looking for a team where I can mix technical work with real business problems: AI features, automation and product thinking. Based in Mehsana, Gujarat.</p></div>'+
-    '<div class="g2">'+
-    '<div class="card"><h3>🤖 Build AI Assistants</h3><p>RAG pipelines and LLM apps that make scattered information easy to search.</p></div>'+
-    '<div class="card"><h3>⚡ Automate Workflows</h3><p>n8n, webhooks and APIs that remove repetitive manual steps.</p></div>'+
-    '<div class="card"><h3>📊 Bridge Business & Tech</h3><p>Requirement analysis, market research and clear technical documentation.</p></div>'+
-    '</div>'+
+    '<p>'+h.sub+'</p></div>'+
+    '<div class="card" style="margin-bottom:14px"><h3>'+h.headline+'</h3>'+
+    '<p>'+h.bio+'</p></div>'+
+    '<div class="g2">'+h.cards.map(c=>'<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>').join('')+'</div>'+
     '<p style="margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">'+
-    '<a class="btn" href="mailto:dppatel3125@gmail.com">✉️ EMAIL ME</a>'+
-    '<a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 VIEW CV</a>'+
-    '<a class="btn bl" href="https://www.linkedin.com/in/dhruv-patel-69a858336/" target="_blank" rel="noopener">💼 LINKEDIN</a></p>'],
-  contact:()=>['💬 Clan Chat','<div class="ch" id="cc"></div><div class="cin"><input id="ci" autocomplete="off" aria-label="Your reply"><button class="btn" id="cs">SEND</button></div>']
+    '<a class="btn" href="mailto:'+d.email+'">✉️ EMAIL ME</a>'+
+    '<a class="btn gd" href="'+d.cv+'" target="_blank" rel="noopener">📄 VIEW CV</a>'+
+    '<a class="btn bl" href="'+d.linkedin+'" target="_blank" rel="noopener">💼 LINKEDIN</a></p>']},
+  contact:()=>['💬 Clan Chat','<div class="ch" id="cc"></div><div class="cin"><input id="ci" autocomplete="off" aria-label="Your reply"><button class="btn" id="cs">SEND</button></div>'],
+  scenery:()=>['🎨 Change Scenery',
+    '<p style="margin-bottom:14px">Pick a village scenery! Zoom out (<strong>&minus;</strong> or scroll) to admire the full map.</p>'+
+    '<div class="sc-grid" id="scGrid">'+
+    Object.entries(SCENERIES).map(([id,s])=>
+      '<button type="button" class="sc-card'+(id===currentScenery?' on':'')+'" data-sc="'+id+'">'+
+      '<div class="sc-prev" style="'+(s.img?'background:url('+s.img+') center/cover':'background:linear-gradient(135deg,'+s.tileA+' 0%,'+s.waterA+' 100%)')+'">'+
+      '<span class="sc-badge">'+s.badge+'</span>'+
+      '</div>'+
+      '<div class="sc-body"><h3>'+s.name+'</h3><p>'+s.desc+'</p></div>'+
+      '</button>'
+    ).join('')+
+    '</div>']
 };
 
-const TAB={
-  About:'<p>B.Tech Information Technology student with hands-on experience in AI and automation. I like understanding business requirements, explaining technical solutions clearly, and building products that solve real customer problems.</p>'+
-    '<div class="tg" style="margin-top:12px"><span>🎓 CGPA 7.25 / 10</span><span>🚀 3 projects shipped</span><span>🌐 English • Hindi • Gujarati</span></div>'+
-    '<p style="margin-top:14px"><a class="btn gd" href="Dhruv_CV.pdf" target="_blank" rel="noopener">📄 DOWNLOAD CV</a></p>',
-  Education:'<div class="card"><h3>🎓 B.Tech in Information Technology</h3>'+
-    '<p>U.V. Patel College of Engineering, Ganpat University, Mehsana. Expected June 2027. CGPA 7.25/10.</p>'+
-    E(0,['Python','DSA','DBMS','Operating Systems','OOP','Software Engineering','Computer Networks','AI','Machine Learning'])+
-    '</div>',
-  Achievements:CERT.map(c=>
-    (c[3]?'<a class="ac" href="'+c[3]+'" target="_blank" rel="noopener">':'<div class="ac">')+
-    '<b>'+c[0]+'</b><span><b style="font:400 17px CB;color:var(--br);-webkit-text-stroke:0">'+c[1]+'</b><br>'+c[2]+'</span>'+
-    (c[3]?'</a>':'</div>')).join('')
-};
-
-let cur=0;
+let cur=0,lastFocus=null;
 function open(k){
+  lastFocus=document.activeElement;
   const [t,h]=V[k]();
   $('#mt').textContent=t;$('#bd').innerHTML=h;
   $('#mod').classList.add('on');$('#bd').scrollTop=0;blip(500);
+  setTimeout(()=>$('#cl').focus(),50);
 
   if(k=='about'){
+    const d=curV();
+    const TAB={
+      About:d.aboutHtml,
+      Education:d.eduHtml,
+      Achievements:d.cert.map(c=>
+        (c[3]?'<a class="ac" href="'+c[3]+'" target="_blank" rel="noopener">':'<div class="ac">')+
+        '<b>'+c[0]+'</b><span><b style="font:400 17px CB;color:var(--br);-webkit-text-stroke:0">'+c[1]+'</b><br>'+c[2]+'</span>'+
+        (c[3]?'</a>':'</div>')).join('')
+    };
     const tb=$('#tb');
+    tb.setAttribute('role','tablist');
     Object.keys(TAB).forEach((n,i)=>{
       const b=document.createElement('button');b.textContent=n;
-      b.onclick=()=>{blip(500);[...tb.children].forEach(x=>x.classList.remove('on'));
-        b.classList.add('on');$('#tc').innerHTML=TAB[n]};
+      b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
+      b.onclick=()=>{blip(500);[...tb.children].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});
+        b.classList.add('on');b.setAttribute('aria-selected','true');$('#tc').innerHTML=TAB[n]};
       tb.append(b);if(!i)b.click();
     });
   }
   if(k=='proj'){
     cur=0;
+    const PJ=curV().projects,gh=curV().github;
     const draw=()=>{
       const p=PJ[cur];
       $('#pv').innerHTML='<div class="pj"><div class="bn" style="background:linear-gradient(135deg,'+p.c+',#1a2538)">'+
@@ -800,7 +1701,7 @@ function open(k){
         '<div class="pb"><b style="color:var(--br)">'+p.s+'</b>'+E(0,p.t)+
         '<ul>'+p.b.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
         (p.link?'<a class="btn" href="'+p.link+'" target="_blank" rel="noopener">🌐 VISIT SITE</a> ':'')+
-        '<a class="btn bl" href="https://github.com/dhruvpatel0777" target="_blank" rel="noopener">💻 GITHUB</a></div></div>';
+        '<a class="btn bl" href="'+gh+'" target="_blank" rel="noopener">💻 GITHUB</a></div></div>';
       $('#dts').innerHTML=PJ.map((_,i)=>'<i class="dt'+(i==cur?' on':'')+'" style="display:inline-block;margin:0 4px"></i>').join('');
     };
     draw();
@@ -808,16 +1709,36 @@ function open(k){
     $('#pn').onclick=()=>{cur=(cur+1)%PJ.length;blip(450);draw()};
   }
   if(k=='contact')chat();
+  if(k=='scenery'){
+    document.querySelectorAll('#scGrid .sc-card').forEach(btn=>{
+      btn.onclick=()=>{
+        blip(620);
+        applyScenery(btn.dataset.sc);
+        document.querySelectorAll('#scGrid .sc-card').forEach(x=>x.classList.toggle('on',x===btn));
+      };
+    });
+  }
 }
 
-function close(){$('#mod').classList.remove('on');blip(300)}
+$('#scnBtn').onclick=()=>{blip(540);open('scenery')};
+
+function close(){
+  $('#mod').classList.remove('on');blip(300);
+  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+}
 $('#cl').onclick=close;
 $('#mod').onclick=e=>{if(e.target.id=='mod')close()};
-addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+addEventListener('keydown',e=>{
+  if(e.key=='Escape')close();
+  if($('#mod.on')||$('#gate'))return;
+  if(e.key==='+'||e.key==='=')zoomBy(1.2);
+  else if(e.key==='-')zoomBy(0.83);
+  else if(e.key==='0')resetCam();
+});
 
 /* ============ CHAT ============ */
 function chat(){
-  const L=$('#cc'),I=$('#ci'),S=$('#cs');let n=0,d={};
+  const L=$('#cc'),I=$('#ci'),S=$('#cs'),dV=curV();let n=0,d={};
   const say=(t,me,html)=>{
     const e=document.createElement('div');e.className='msg'+(me?' me':'');
     e.innerHTML=(me?'':'<img src="assets/king.webp" alt="">')+'<p></p>';
@@ -826,7 +1747,7 @@ function chat(){
   };
   const Q=['⚔️ Greetings, Chief! What is your name?',
            '📧 What is your email, so I can reply?',
-           '💬 Great. What would you like to tell Dhruv?'];
+           '💬 Great. What would you like to tell '+dV.name+'?'];
   const PH=['Type your name...','Type your email...','Type your message...'];
   say(Q[0]);I.placeholder=PH[0];I.focus();
 
@@ -838,9 +1759,13 @@ function chat(){
       setTimeout(()=>say((n==1?'Nice to meet you, '+d[0]+'! ':'')+Q[n]),450);
       I.placeholder=PH[n];
     } else {
-      const u='mailto:dppatel3125@gmail.com?subject='+encodeURIComponent('Hello from your portfolio, '+d[0])+
+      const u='mailto:'+dV.email+'?subject='+encodeURIComponent('Hello from your portfolio, '+d[0])+
         '&body='+encodeURIComponent(d[2]+'\n\n'+d[0]+'\n'+d[1]);
-      setTimeout(()=>{say('🎉 Message ready! <a class="btn" style="font-size:16px;padding:3px 18px" href="'+u+'">📧 OPEN EMAIL</a>',0,1)},450);
+      setTimeout(()=>{
+        say('🎉 Message ready! <a class="btn" style="font-size:16px;padding:3px 18px" href="'+u+'">📧 OPEN EMAIL</a> <button type="button" class="btn gd" id="cpMail" style="font-size:16px;padding:3px 16px">📋 COPY EMAIL</button>',0,1);
+        const cp=$('#cpMail');
+        if(cp)cp.onclick=()=>{navigator.clipboard?.writeText(dV.email).then(()=>{cp.textContent='✅ COPIED!'}).catch(()=>{cp.textContent=dV.email})};
+      },450);
       I.disabled=S.disabled=true;
       setTimeout(()=>location.href=u,1200);
     }
